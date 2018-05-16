@@ -19,12 +19,15 @@ ______
     usermod -aG docker <user>  
 
 **4. Install docker-ce package:**  
-- Goto the latest docker-ce package from [Docker Stable Downloads for Docker](https://download.docker.com/linux/debian/dists/stretch/pool/stable), place the mouse over the selected package, right click, and select copy link
+
+- Goto the latest docker-ce package from [Docker Stable Downloads for Docker](https://download.docker.com/linux/debian/dists/stretch/pool/stable), place the mouse over the selected package, right click, and select copy link  
 
 - Download and install the latest docker (replace _copied-link-location_ with the link copied from the above step):  
 
-    wget copied-link-location  
-    gdebi docker-ce*.deb  
+
+      wget copied-link-location  
+      gdebi docker-ce*.deb  
+
 
 **5. Check proper installation:**  
 
