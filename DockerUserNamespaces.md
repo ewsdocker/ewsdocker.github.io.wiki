@@ -1,11 +1,13 @@
-##Enabling Docker UserNamespaces  
+**Enabling Docker UserNamespaces**  
+
+____
 
 **Login as root**  
 
 Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
 ______  
 
-### Enable user namespace remapping
+**Enable user namespace remapping**  
 **(a.k.a. Subordinate uid/gid mapping)**
 
 <table border=1>
