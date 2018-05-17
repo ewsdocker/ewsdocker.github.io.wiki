@@ -123,35 +123,14 @@ the first output should show ownership by **user-name:docker-group**, and the se
 
 For the examples above, the output should show owned by **jay:docker** and **1000:1002**.  
 
-____  
-
-#### Resources  
 
 <table>
-
+  <caption><h3>Resources</h3></caption>
   <tr>
     <th colspan=3>
+      <br><hr><br>
+      Docker User Namespaces
       <br>
-      Docker User and Network Namespaces
-      <br>
-    </th>
-  </tr>
-
-  <tr>
-    <td><a href="https://stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/">Introduction to unprivileged containers</a></td>
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
-    <td><a href="https://stgraber.org">Stephane Graber's Website</a></td>
-  </tr>
-  
-  <tr>
-    <td><a href="https://myles.sh/configuring-lxc-unprivileged-containers-in-debian-jessie/">Configuring Unprivileged LXC containers in Debian Jessie</a></td>
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
-    <td><a href="https://myles.sh/">./myles.sh</a></td>
-  </tr>
-
-  <tr>
-    <th colspan=3>
-      &nbsp;
     </th>
   </tr>
 
@@ -168,12 +147,6 @@ ____
   </tr>
 
   <tr>
-    <td><a href="http://man7.org/linux/man-pages/man7/user_namespaces.7.html">User Namespaces</a></td>
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
-    <td><a href="http://man7.org">Linux Programmers</a></td>
-  </tr>
-
-  <tr>
     <td><a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a></td>
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>
     <td><a href="https://www.jujens.eu">Jujens Blog</a></td>  
@@ -186,12 +159,6 @@ ____
   </tr>
 
   <tr>
-    <td><a href="https://lwn.net/Articles/528078/">User namespaces progress</a></td>
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
-    <td><a href="https://lwn.net/">LWN.net</a></td> 
-  </tr>
-
-  <tr>
     <td><a href="https://coderwall.com/p/s_ydlq/using-user-namespaces-on-docker">Using User Namespaces on Docker</a></td>
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>
     <td><a href="https://coderwall.com/">Coderwall</a></td> 
@@ -199,8 +166,28 @@ ____
 
   <tr>
     <th colspan=3>
-      &nbsp;
+      <br><hr><br>
+      Linux User and Network Namespaces
+      <br>
     </th>
+  </tr>
+
+  <tr>
+    <td><a href="https://stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/">Introduction to unprivileged containers</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://stgraber.org">Stephane Graber's Website</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://endocode.com/blog/2016/01/22/linux-containers-and-user-namespaces/">Linux containers and user namespaces – Part 1</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://endocode.com">_ENDOCODE</a></td>
+  </tr>
+
+  <tr>
+    <td><a href="https://myles.sh/configuring-lxc-unprivileged-containers-in-debian-jessie/">Configuring Unprivileged LXC containers in Debian Jessie</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://myles.sh/">./myles.sh</a></td>
   </tr>
 
   <tr>
@@ -209,7 +196,27 @@ ____
     <td><a href="https://platform9.com/">Platform 9</a></td> 
   </tr>
 
-</table>
+  <br><hr><br>
 
-<br><hr><br>
+  <tr>
+    <th colspan=3>
+      <br><hr><br>
+      Linux man pages
+      <br>
+    </th>
+  </tr>
+
+  <tr>
+    <td><a href="http://man7.org/linux/man-pages/man7/namespaces.7.html">man namespaces - Overview of Linux Namespaces</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="http://man7.org">man7.org</a></td>
+  </tr>
+
+  <tr>
+    <td><a href="http://man7.org/linux/man-pages/man7/user_namespaces.7.html">man user_namespaces - overview of Linux user namespaces</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="http://man7.org">man7.org</a></td>
+  </tr>
+
+</table>
 
