@@ -10,11 +10,10 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 
 **2. Install additional utilities:**  
 
-    apt-get install apt-transport-https ca-certificates curl gnupg2 wget software-properties-common gdebi  
+    apt-get install apt-transport-https ca-certificates curl gnupg2 wget software-properties-common gdebi firewalld  
 
-**3. Install and configure firewall.**  
+**3. Configure firewall.**  
 
-    apt-get -y install firewalld  
     firewall-cmd --zone=public --permanent --add-port=1000/tcp  
     firewall-cmd --zone=public --permanent --add-port=2375/tcp  
     firewall-cmd --zone=public --permanent --add-port=2376/tcp  
