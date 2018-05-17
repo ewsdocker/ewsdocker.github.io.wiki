@@ -2,8 +2,6 @@
 
 ____
 
-**Enable Docker User-Namespaces**
-
 <table border=1>
   <tr>
     <th colspan="3">NOTICE</th>
@@ -19,6 +17,8 @@ ____
 For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the _Resources_ list at the end of this document.  
 
 ______  
+
+**Enable Docker User-Namespaces** - Perform the following steps:
 
 **1. Login as root**  
 
@@ -67,26 +67,30 @@ where _1002_ is the _group-id of the **docker** group_, instead of the **user-gr
 **5. Reboot to install the changes.**  
 
 ______
-### Test user-remapping
 
-**Login as a user for the following tests**
+**Test user-remapping**
 
-**1. Download and start a simple command-shell container**
+
+**1. Login as root**  
+
+Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
+
+**2. Download and start a simple command-shell container**
 
     docker run -it --name=shell --rm -v /tmp:/testdir alpine:latest /bin/sh  
 
-**2. At the # prompt, create a file** 
+**3. At the # prompt, create a file** 
 
     touch /testdir/testfile  
 
-**3. Check ownership of the file**  
+**4. Check ownership of the file**  
 
     ls -l /testdir/testfile  
     ls -ln /testdir/testfile  
 
 The first output should show ownership by **root:root**, and the second output should show ownership by **1:1**.  
 
-**4. Exit the docker container (exit)**  
+**5. Exit the docker container (exit)**  
 
 Check the file ownership of the newly created **/tmp/testfile**  
 
