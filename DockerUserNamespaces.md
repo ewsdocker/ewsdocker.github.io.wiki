@@ -2,10 +2,7 @@
 
 ____
 
-**Login as root**, or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
-______  
-
-**Enable user namespace remapping (a.k.a. Subordinate uid/gid mapping)**
+**Enable Docker User-Namespaces**
 
 <table border=1>
   <tr>
@@ -19,50 +16,27 @@ ______
   </tr>
 </table>
 
-For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  
+For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the _Resources_ list at the end of this document.  
 
-<ol>
+______  
 
-  <li>
-    <a href="https://stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/">Introduction to unprivileged containers</a> at <a href="https://stgraber.org">Stephane Graber's Website</a>  
-  </li>
-  
-  <br>
-  
-  <li>
-    <a href="https://myles.sh/configuring-lxc-unprivileged-containers-in-debian-jessie/">Configuring Unprivileged LXC containers in Debian Jessie</a> at <a href="https://myles.sh/">./myles.sh</a>  
-  </li>
-  
-  <br>
-  
-  <li>
-    <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a>, at <a href="https://www.jujens.eu/">Jujens Blog</a>,  
-  </li>
-  
-</ol>
+**1. Login as root**  
 
-are excellent references.
-______
+Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
 
-#### Note:  
-
-The procedure below is not what the _user-namespace_ reference requires, but it is close.  In particular, _userns-remap_ is supposed to be any user in the _passwd_ file, but does not have to be login capable.  However, that would not work on either **Debian 9.2** or **Debian 9.3** with the following docker versions: **17.09.x**, **17.10.x** and **17.12.x**.  
-
-The following procedure appears to work, and is use on **Debian 9.2 using docker-ce 17.09**, and on **Debian 9.3 using docker-ce versions 17.10 and 17.12**:
-
-**1. Edit the file /etc/docker/daemon.json**
+**2. Edit the file /etc/docker/daemon.json**
 
 Add the following:  
 
     {  
-    “userns-remap”: “<user>”  
+        “userns-remap”: “user-name”  
     }  
 
-where _<user>_ is the user being added to _subuid_ and _subgid_.
+where "user-name" is a user in the _/etc/passwd_ file.
 
 Note: Use comma (,) to separate entries in daemon.json.
 
-**2. Configure subordinate user identifiers**  
+**3. Configure subordinate user identifiers**  
 
 Edit the file **/etc/subuid** and add user id's to be mapped, as shown below.  
 
@@ -75,7 +49,7 @@ For example,
     jay:1000:1  
     jay:100000:65536  
 
-**3. Configure subordinate group identifiers**  
+**4. Configure subordinate group identifiers**  
 
 Edit the file **/etc/subgid** and add user group id's to be mapped, as shown below.  
 
@@ -90,7 +64,7 @@ For example,
 
 where _1002_ is the _group-id of the **docker** group_, instead of the **user-group** id.  
 
-**4. Reboot to install the changes.**  
+**5. Reboot to install the changes.**  
 
 ______
 ### Test user-remapping
