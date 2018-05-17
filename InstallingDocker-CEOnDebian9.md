@@ -78,7 +78,7 @@ ______
 
 ### Resources  
 
-<table>
+<table border=0>
 <!--
   <tr>
     <th>Document Title</th>
