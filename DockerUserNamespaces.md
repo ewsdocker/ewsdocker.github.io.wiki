@@ -128,7 +128,7 @@ For the examples above, the output should show owned by **jay:docker** and **100
   <caption><h3>Resources</h3></caption>
   <tr>
     <th colspan=3>
-      <br><hr><br>
+      <br>
       Docker User Namespaces
       <br>
     </th>
@@ -166,7 +166,7 @@ For the examples above, the output should show owned by **jay:docker** and **100
 
   <tr>
     <th colspan=3>
-      <br><hr><br>
+      <br>
       Linux User and Network Namespaces
       <br>
     </th>
@@ -200,7 +200,7 @@ For the examples above, the output should show owned by **jay:docker** and **100
 
   <tr>
     <th colspan=3>
-      <br><hr><br>
+      <br>
       Linux man pages
       <br>
     </th>
