@@ -1,14 +1,11 @@
-**Enabling Docker UserNamespaces**  
+**Enable Docker UserNamespaces**  
 
 ____
 
-**Login as root**  
-
-Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
+**Login as root**, or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
 ______  
 
-**Enable user namespace remapping**  
-**(a.k.a. Subordinate uid/gid mapping)**
+**Enable user namespace remapping (a.k.a. Subordinate uid/gid mapping)**
 
 <table border=1>
   <tr>
@@ -16,13 +13,35 @@ ______
   </tr>
   <tr>
     <td>&nbsp;&nbsp;</td>
-    <td>After following this procedure, previously downloaded images and/or created containers will <b>NO LONGER</b> be available with <i>docker images</i> or <i>docker ps -a</i>.</b>  They may be restored by changing the name of <b>/etc/docker/daemon.json</b> and then rebooting, at the cost of subordinate namespaces no longer being available.
+    <td>After following this procedure, previously downloaded images and/or created containers will <b>NO LONGER</b> be available with docker images or docker ps -a.</b>  They may be restored by changing the name of <b>/etc/docker/daemon.json</b> and then rebooting, at the cost of subordinate namespaces no longer being available.
     </td>
     <td>&nbsp;&nbsp;</td>
   </tr>
 </table>
 
-For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/), at [_Jujens Blog_](https://www.jujens.eu/), is an excellent reference.
+For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  
+
+<ol>
+
+  <li>
+    <a href="https://stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/">Introduction to unprivileged containers</a> at <a href="https://stgraber.org">Stephane Graber's Website</a>  
+  </li>
+  
+  <br>
+  
+  <li>
+    <a href="https://myles.sh/configuring-lxc-unprivileged-containers-in-debian-jessie/">Configuring Unprivileged LXC containers in Debian Jessie</a> at <a href="https://myles.sh/">./myles.sh</a>  
+  </li>
+  
+  <br>
+  
+  <li>
+    <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a>, at <a href="https://www.jujens.eu/">Jujens Blog</a>,  
+  </li>
+  
+</ol>
+
+are excellent references.
 ______
 
 #### Note:  
@@ -104,42 +123,93 @@ the first output should show ownership by **user-name:docker-group**, and the se
 
 For the examples above, the output should show owned by **jay:docker** and **1000:1002**.  
 
-______
-### Docker-Compose
+____  
 
-**1. Install docker-compose**  
+#### Resources  
 
-Goto the docker-compose releases page (https://github.com/docker/compose/releases/) and select the newest release.  Download and install docker-compose  
+<table>
 
-    curl -L https://github.com/docker/compose/releases/download/1.18.0/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose  
-    chmod +x /usr/local/bin/docker-compose  
+  <tr>
+    <th colspan=3>
+      <br>
+      Docker User and Network Namespaces
+      <br>
+    </th>
+  </tr>
 
-**2. Test installation:**  
+  <tr>
+    <td><a href="https://stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/">Introduction to unprivileged containers</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://stgraber.org">Stephane Graber's Website</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://myles.sh/configuring-lxc-unprivileged-containers-in-debian-jessie/">Configuring Unprivileged LXC containers in Debian Jessie</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://myles.sh/">./myles.sh</a></td>
+  </tr>
 
-    docker-compose --version  
+  <tr>
+    <th colspan=3>
+      &nbsp;
+    </th>
+  </tr>
 
-______
-## Resources  
+  <tr>
+    <td><a href="https://docs.docker.com/engine/security/userns-remap/">Isolate containers with an user namespace</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://docs.docker.com">Docker Docs</a></td>
+  </tr>
 
-- [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at [_Docker Docs_](https://docs.docker.com)  
-- [**How-to Install Docker Engine on Diabian 9 Strecth Linux**](https://linuxconfig.org/how-to-install-docker-engine-on-debian-9-stretch-linux) at [_Linux Config_](https://linuxconfig.org)  
-- [**Docker Community Edition for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/) at[_Docker Docs_](https://docs.docker.com)  
-- [**Post Installation Steps for Linux**](https://docs.docker.com/engine/installation/linux/linux-postinstall/) at [_Docker Docs_](https://docs.docker.com)  
-- [**Blowb – 3.2. Install Docker**](http://docs.blowb.org/setup-host/docker.html) at [_Blowb Docs_](http://docs.blowb.org)  
-----
-- [**How to install docker-compose on Debian 9 (Stretch)**](https://www.howtoinstall.co/en/debian/stretch/docker-compose) at [_How To Install_](https://www.howtoinstall.co)  
-- [**Install Docker Compose**](https://docs.docker.com/compose/install/) at [_Docker Docs_](https://docs.docker.com)  
-----
-- [**Isolate containers with an user namespace**](https://docs.docker.com/engine/security/userns-remap/) at [_Docker Docs_](https://docs.docker.com)  
-- [**Hardening Docker Hosts With User Namespaces**](https://www.linux.com/blog/learn/2017/8/hardening-docker-hosts-user-namespaces) at [_Linux.com_](https://www.linux.com/)  
-- [**User Namespaces**](http://man7.org/linux/man-pages/man7/user_namespaces.7.html) at [_Linux Programmers_](http://man7.org)  
-- [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at [_Jujens Blog_](https://www.jujens.eu)  
-- [**Namespaces in operation, part 1: namespaces overview**](https://lwn.net/Articles/528078/) at [_LWN.net_](https://lwn.net/)  
-- [**User namespaces progress**](https://lwn.net/Articles/528078/) at [_LWN.net_](https://lwn.net/)  
-- [**Using User Namespaces on Docker**](https://coderwall.com/p/s_ydlq/using-user-namespaces-on-docker) at [_Coderwall_](https://coderwall.com/)  
-- [**Container Namespaces - Deep Dive into Container Networking**](https://platform9.com/blog/container-namespaces-deep-dive-container-networking/) at [_Platform 9_](https://platform9.com/)  
+  <tr>
+    <td><a href="https://www.linux.com/blog/learn/2017/8/hardening-docker-hosts-user-namespaces">Hardening Docker Hosts With User Namespaces</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://www.linux.com/">Linux.com</a></td> 
+  </tr>
 
-----
-- [**Blowb – 3.3. Set up Dnsmasq**](http://docs.blowb.org/setup-host/dnsmasq.html) at [_Blowb Docs_](http://docs.blowb.org)  
-- [**Overriding Docker DNS Servers**](https://blog.rendle.io/a-quick-note-on-docker-dns-resolution/) at [_The Codeface_](https://blog.rendle.io)  
+  <tr>
+    <td><a href="http://man7.org/linux/man-pages/man7/user_namespaces.7.html">User Namespaces</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="http://man7.org">Linux Programmers</a></td>
+  </tr>
+
+  <tr>
+    <td><a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://www.jujens.eu">Jujens Blog</a></td>  
+  </tr>
+
+  <tr>
+    <td><a href="https://lwn.net/Articles/528078/">Namespaces in operation, part 1: namespaces overview</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://lwn.net/">LWN.net</a></td>  
+  </tr>
+
+  <tr>
+    <td><a href="https://lwn.net/Articles/528078/">User namespaces progress</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://lwn.net/">LWN.net</a></td> 
+  </tr>
+
+  <tr>
+    <td><a href="https://coderwall.com/p/s_ydlq/using-user-namespaces-on-docker">Using User Namespaces on Docker</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://coderwall.com/">Coderwall</a></td> 
+  </tr>
+
+  <tr>
+    <th colspan=3>
+      &nbsp;
+    </th>
+  </tr>
+
+  <tr>
+    <td><a href="https://platform9.com/blog/container-namespaces-deep-dive-container-networking/">Container Namespaces - Deep Dive into Container Networking</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://platform9.com/">Platform 9</a></td> 
+  </tr>
+
+</table>
+
+<br><hr><br>
 

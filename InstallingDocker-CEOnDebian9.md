@@ -60,27 +60,116 @@ If it is not running, repeat steps **7** and **8** at least once - sometimes, th
 
 ______  
 
-## Resources  
+### Docker-Compose
 
-- [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at [_Docker Docs_](https://docs.docker.com)  
-- [**How-to Install Docker Engine on Diabian 9 Strecth Linux**](https://linuxconfig.org/how-to-install-docker-engine-on-debian-9-stretch-linux) at [_Linux Config_](https://linuxconfig.org)  
-- [**Docker Community Edition for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/) at[_Docker Docs_](https://docs.docker.com)  
-- [**Post Installation Steps for Linux**](https://docs.docker.com/engine/installation/linux/linux-postinstall/) at [_Docker Docs_](https://docs.docker.com)  
-- [**Blowb – 3.2. Install Docker**](http://docs.blowb.org/setup-host/docker.html) at [_Blowb Docs_](http://docs.blowb.org)  
-----
-- [**How to install docker-compose on Debian 9 (Stretch)**](https://www.howtoinstall.co/en/debian/stretch/docker-compose) at [_How To Install_](https://www.howtoinstall.co)  
-- [**Install Docker Compose**](https://docs.docker.com/compose/install/) at [_Docker Docs_](https://docs.docker.com)  
-----
-- [**Isolate containers with an user namespace**](https://docs.docker.com/engine/security/userns-remap/) at [_Docker Docs_](https://docs.docker.com)  
-- [**Hardening Docker Hosts With User Namespaces**](https://www.linux.com/blog/learn/2017/8/hardening-docker-hosts-user-namespaces) at [_Linux.com_](https://www.linux.com/)  
-- [**User Namespaces**](http://man7.org/linux/man-pages/man7/user_namespaces.7.html) at [_Linux Programmers_](http://man7.org)  
-- [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at [_Jujens Blog_](https://www.jujens.eu)  
-- [**Namespaces in operation, part 1: namespaces overview**](https://lwn.net/Articles/528078/) at [_LWN.net_](https://lwn.net/)  
-- [**User namespaces progress**](https://lwn.net/Articles/528078/) at [_LWN.net_](https://lwn.net/)  
-- [**Using User Namespaces on Docker**](https://coderwall.com/p/s_ydlq/using-user-namespaces-on-docker) at [_Coderwall_](https://coderwall.com/)  
-- [**Container Namespaces - Deep Dive into Container Networking**](https://platform9.com/blog/container-namespaces-deep-dive-container-networking/) at [_Platform 9_](https://platform9.com/)  
+**1. Install docker-compose**  
 
-----
-- [**Blowb – 3.3. Set up Dnsmasq**](http://docs.blowb.org/setup-host/dnsmasq.html) at [_Blowb Docs_](http://docs.blowb.org)  
-- [**Overriding Docker DNS Servers**](https://blog.rendle.io/a-quick-note-on-docker-dns-resolution/) at [_The Codeface_](https://blog.rendle.io)  
+Goto the docker-compose releases page (https://github.com/docker/compose/releases/) and select the newest release.  Download and install docker-compose  
+
+    curl -L https://github.com/docker/compose/releases/download/1.18.0/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose  
+    chmod +x /usr/local/bin/docker-compose  
+
+
+**2. Test installation:**  
+
+    docker-compose --version  
+
+______  
+
+### Resources  
+
+<table>
+<!--
+  <tr>
+    <th>Document Title</th>
+    <th>&nbsp;</th>
+    <th>Web Site</th>
+  </tr>
+-->
+  <tr>
+    <th colspan=3>
+      <br>
+      Installing Docker-CE for Debian
+      <br>
+    </th>
+  </tr>
+
+  <tr>
+    <td>
+      <a href="https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository">Get Docker CE for Debian</a>
+    </td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td>
+      <a href="https://docs.docker.com">Docker Docs</a>  
+    </td>
+  </tr>
+
+  <tr>
+    <td><a href="https://linuxconfig.org/how-to-install-docker-engine-on-debian-9-stretch-linux">How-to Install Docker Engine on Diabian 9 Strecth Linux</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://linuxconfig.org">Linux Config</a></td>  
+  </tr>
+
+  <tr>
+    <td><a href="https://docs.docker.com/engine/installation/linux/docker-ce/debian/">Docker Community Edition for Debian</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://docs.docker.com">Docker Docs</a></td>
+  </tr>
+
+  <tr> 
+    <td><a href="https://docs.docker.com/engine/installation/linux/linux-postinstall/">Post Installation Steps for Linux</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://docs.docker.com">Docker Docs</a></td>
+  </tr>
+
+  <tr>
+    <td><a href="http://docs.blowb.org/setup-host/docker.html">Blowb – 3.2. Install Docker</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="http://docs.blowb.org">Blowb Docs</a></td>  
+  </tr>
+
+  <tr>
+    <td><a href="https://www.howtoinstall.co/en/debian/stretch/docker-compose">How to install docker-compose on Debian 9 (Stretch)</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://www.howtoinstall.com">How To Install</a></td>  
+  </tr>
+
+  <tr>
+    <th colspan=3>
+      <br>
+      Installing Docker Compose for Debian
+      <br>
+    </th>
+  </tr>
+
+  <tr>
+    <td><a href="https://docs.docker.com/compose/install/">Install Docker Compose</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://docs.docker.com">Docker Docs</a></td>  
+  </tr>
+
+  <tr>
+    <th colspan=3>
+      <br>
+      DNS Masq and Overriding Docker DNS Servers
+      <br>
+    </th>
+  </tr>
+
+  <tr>
+    <td><a href="http://docs.blowb.org/setup-host/dnsmasq.html">Blowb – 3.3. Set up Dnsmasq</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="http://docs.blowb.org">Blowb Docs</a></td>
+  </tr>
+
+  <tr>
+    <td><a href="https://blog.rendle.io/a-quick-note-on-docker-dns-resolution/">Overriding Docker DNS Servers</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://blog.rendle.io">The Codeface</a></td>  
+  </tr>
+
+</table>
+
+<br><hr><br>
+
 
