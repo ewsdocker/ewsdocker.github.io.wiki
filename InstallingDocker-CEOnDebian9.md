@@ -1,16 +1,18 @@
-##Installing Docker-CE on Debian 9  
+## Installing Docker-CE on Debian 9  
 
-**Login as root**  
+Perform the following steps:
 
-Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
-______  
-### Install and Configure Docker  
+**1. Login as root**  
 
-**1. Install additional utilities:**  
+<ul>  
+Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.  
+</ul>  
+
+**2. Install additional utilities:**  
 
     apt-get install apt-transport-https ca-certificates curl gnupg2 wget software-properties-common gdebi  
 
-**2. Install and configure firewall.**  
+**3. Install and configure firewall.**  
 
     apt-get -y install firewalld  
     firewall-cmd --zone=public --permanent --add-port=1000/tcp  
@@ -18,35 +20,59 @@ ______
     firewall-cmd --zone=public --permanent --add-port=2376/tcp  
     firewall-cmd --reload  
 
-**3. Create the docker group:**  
+**4. Create the docker group** (this step might not be necessary on newer releases of Docker-CE):  
 
     groupadd docker  
 
-**4. Add users to the docker group:**  
+**5. Add users to the docker group:**  
 
     usermod -aG docker <user>  
 
-**5. Install docker-ce package:**  
+**6. Install docker-ce package:**  
 
-- Goto the latest docker-ce package from [Docker Stable Downloads](https://download.docker.com/linux/debian/dists/stretch/pool/stable), place the mouse over the selected package, right click, and select copy link;  
+<ul>
+  <li>
+    The latest stable version of <b>Docker-CE</b> is available from <a href="https://download.docker.com/linux/debian/dists/stretch/pool/stable">Docker Stable Downloads</a>. Select the processor type (e.g. - <b>amd64</b>), place the mouse over the selected package, right click and select the copy link function;  
+  </li>  
 
-- Download and install the latest docker (replace _copied-link-location_ with the link copied from the above step):  
+<br>
+
+  <li>
+    Install the latest stable version (replace _link-url_ with the link copied from the above step):  
+  </li>
+</ul>
 
 
-      wget copied-link-location  
-      gdebi docker-ce*.deb  
+    wget link-url  
+    gdebi docker-ce*.deb  
+
+**Example**:  
+
+<ul>  
+The url for the newest package at the time of this writing (May 17, 2018) is  
+</ul>  
+
+    https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_18.03.1~ce-0~debian_amd64.deb  
 
 
-**6. Check proper installation:**  
+<ul>  
+Using the url above, the following commands will download and install the selected <b>docker-ce</b> package:  
+</ul>  
+
+    wget https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_18.03.1~ce-0~debian_amd64.deb
+    gdebi docker-ce*.deb
+
+    
+**7. Check proper installation:**  
 
     docker run --rm --name=hello hello-world
 
-**7. Enable and start the docker service:**  
+**8. Enable and start the docker service:**  
 
     systemctl enable docker.service  
     systemctl start docker.service  
 
-**8. Reboot to install changes and automatically start the dockerd daemon.**  
+**9. Reboot to install changes and automatically start the dockerd daemon.**  
 
     reboot  
 
@@ -56,7 +82,7 @@ If docker fails to start, check that **docker.service** is running
 
     systemctl status docker.service  
 
-If it is not running, repeat steps **7** and **8** at least once - sometimes, the first reboot of Debian does not always enable the service. 
+If it is not running, repeat steps **8** and **9** at least once - sometimes, the first reboot of Debian does not always enable the service. 
 
 ______  
 
@@ -74,18 +100,12 @@ Goto the docker-compose releases page (https://github.com/docker/compose/release
 
     docker-compose --version  
 
-______  
+<br>
+<hr>
+<br>
 
-### Resources  
-
-<table border=0>
-<!--
-  <tr>
-    <th>Document Title</th>
-    <th>&nbsp;</th>
-    <th>Web Site</th>
-  </tr>
--->
+<table>
+  <caption><h3>Resources</h3></caption>
   <tr>
     <th colspan=3>
       <br>
@@ -129,12 +149,6 @@ ______
   </tr>
 
   <tr>
-    <td><a href="https://www.howtoinstall.co/en/debian/stretch/docker-compose">How to install docker-compose on Debian 9 (Stretch)</a></td>
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
-    <td><a href="https://www.howtoinstall.com">How To Install</a></td>  
-  </tr>
-
-  <tr>
     <th colspan=3>
       <br>
       Installing Docker Compose for Debian
@@ -146,6 +160,12 @@ ______
     <td><a href="https://docs.docker.com/compose/install/">Install Docker Compose</a></td>
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>
     <td><a href="https://docs.docker.com">Docker Docs</a></td>  
+  </tr>
+
+  <tr>
+    <td><a href="https://www.howtoinstall.co/en/debian/stretch/docker-compose">How to install docker-compose on Debian 9 (Stretch)</a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://www.howtoinstall.com">How To Install</a></td>  
   </tr>
 
   <tr>
