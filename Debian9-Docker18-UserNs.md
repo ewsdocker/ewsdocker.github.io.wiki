@@ -1,30 +1,60 @@
-**Enable Docker UserNamespaces**  
+### Enable Docker v.18 User-Namespaces on Debian 9.4  
 
-____
-
-<table border=1>
+<table border=0>
   <tr>
     <th colspan="3">NOTICE</th>
   </tr>
   <tr>
     <td>&nbsp;&nbsp;</td>
-    <td>After following this procedure, previously downloaded images and/or created containers will <b>NO LONGER</b> be available with docker images or docker ps -a.</b>  They may be restored by changing the name of <b>/etc/docker/daemon.json</b> and then rebooting, at the cost of subordinate namespaces no longer being available.
+    <td>
+      <ul>This document applies to <b>Docker version 18.01</b>, and newer, on <b>Debian 9</b>.
+<br>
+<br>
+For <b>Docker Version 17</b>, goto the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker78-UserNs">Enable Docker v.17 User-Namespaces on Debian 9</a> Wiki page.
+      </ul> 
+    </td>
+    <td>&nbsp;&nbsp;</td>
+  </tr>
+</table>  
+
+For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the _Resources_ list at the end of this document.  
+
+#### Enable Docker User-Namespaces  
+
+<table border=0>
+  <tr>
+    <th colspan="3">NOTICE</th>
+  </tr>  
+  <tr>
+    <td>&nbsp;&nbsp;</td>
+    <td>After following this procedure, previously downloaded images and/or created containers will
+        <center><b>NO LONGER</b></center>
+        be available with docker images or docker ps -a.</b>  
+        They may be restored by changing the name of 
+        <center><b>/etc/docker/daemon.json</b></center>
+        and then rebooting, at the cost of subordinate namespaces no longer being available.
     </td>
     <td>&nbsp;&nbsp;</td>
   </tr>
 </table>
 
-For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the _Resources_ list at the end of this document.  
-
-______  
-
-**Enable Docker User-Namespaces** - Perform the following steps:
+**Perform the following steps**:
 
 **1. Login as root**  
 
+<ul>  
 Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
+</ul>  
 
-**2. Edit the file /etc/docker/daemon.json**
+**2. Enable user-namespaces**  
+
+Debian ships with user-namespaces included in the kernel, but it is not enabled by default on older distributions.  The following 2 lines will enable the _unprivileged user-namespaces_:
+
+    sysctl -w kernel.unprivileged_userns_clone=1
+    service procps restart  
+
+
+**3. Edit the file /etc/docker/daemon.json**
 
 Add the following:  
 
@@ -36,7 +66,7 @@ where "user-name" is a user in the _/etc/passwd_ file.
 
 Note: Use comma (,) to separate entries in daemon.json.
 
-**3. Configure subordinate user identifiers**  
+**4. Configure subordinate user identifiers**  
 
 Edit the file **/etc/subuid** and add user id's to be mapped, as shown below.  
 
@@ -49,7 +79,7 @@ For example,
     jay:1000:1  
     jay:100000:65536  
 
-**4. Configure subordinate group identifiers**  
+**5. Configure subordinate group identifiers**  
 
 Edit the file **/etc/subgid** and add user group id's to be mapped, as shown below.  
 
@@ -64,7 +94,7 @@ For example,
 
 where _1002_ is the _group-id of the **docker** group_, instead of the **user-group** id.  
 
-**5. Reboot to install the changes.**  
+**6. Reboot to install the changes.**  
 
 ______
 
@@ -101,6 +131,15 @@ the first output should show ownership by **user-name:docker-group**, and the se
 
 For the examples above, the output should show owned by **jay:docker** and **1000:1002**.  
 
+____  
+
+**Disable user-namespace remapping for a container**
+
+To disable the Docker user namespace remapping on a container basis, add the following flag to the **docker create**, **docker run** and/or **docker exec** commands:
+
+    --userns=host  
+
+
 
 <table>
   <caption><h3>Resources</h3></caption>
@@ -113,9 +152,15 @@ For the examples above, the output should show owned by **jay:docker** and **100
   </tr>
 
   <tr>
-    <td><a href="https://docs.docker.com/engine/security/userns-remap/">Isolate containers with an user namespace</a></td>
+    <td><a href="https://docs.docker.com/engine/security/userns-remap/"><b>Isolate containers with an user namespace</b></a></td>
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>
     <td><a href="https://docs.docker.com">Docker Docs</a></td>
+  </tr>
+
+  <tr>
+    <td><a href="https://www.linux.com/news/understanding-and-securing-linux-namespaces"><b>Understanding and Securing Linux Namespaces</b></a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://www.linux.com">LiNUX.COM</a></td>
   </tr>
 
   <tr>
@@ -150,6 +195,18 @@ For the examples above, the output should show owned by **jay:docker** and **100
     </th>
   </tr>
 
+  <tr>
+    <td><a href="https://lwn.net/Articles/673597/"><b>Controlling access to user namespaces</b></a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://lwn.net">LWN.net</a></td>
+  </tr>
+
+  <tr>
+    <td><b><a href="https://unix.stackexchange.com/questions/303213/how-to-enable-user-namespaces-in-the-kernel-for-unprivileged-unshare">How to enable user_namespaces in the kernel</a></b></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://unix.stackexchange.com">Unix & Linux Stack Exchange</a></td>
+  </tr>
+  
   <tr>
     <td><a href="https://stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/">Introduction to unprivileged containers</a></td>
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>
