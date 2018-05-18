@@ -1,5 +1,4 @@
-### Enable Docker-CE v.18 User-Namespaces on Debian 9. 4
-
+### Enable Docker-CE v.17 User-Namespaces on Debian 9
 <table border=1>
   <tr>
     <th colspan="3">NOTICE</th>
@@ -17,10 +16,7 @@ For <b>Docker Version 18.01 or newer</b>, goto the <a href="https://github.com/e
   </tr>
 </table>  
 
-<hr>  
-
 #### Enable user namespace remapping  
-
 <table border=1>
   <tr>
     <th colspan="3">NOTICE</th>
