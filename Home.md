@@ -10,5 +10,5 @@ The following documents are available:
 
 ____  
 
-[GPL v. 3 License](https://github.com/ewsdocker/debian-eclipse-php/wiki/License)  
+[GPL v. 3 License](https://github.com/ewsdocker/ewsdocker.github.io/wiki/License)  
 
