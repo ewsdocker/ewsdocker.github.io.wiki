@@ -94,7 +94,8 @@ If docker fails to start, check that **docker.service** is running
 
 If it is not running, repeat steps **8** and **9** at least once - sometimes, the first reboot of Debian does not always enable the service.  
 
-**10. Cleanup **  
+**10. Cleanup**  
+
 
     rm *.deb  
     docker rmi hello-world  
