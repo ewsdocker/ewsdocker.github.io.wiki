@@ -12,8 +12,19 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 
     apt-get install apt-transport-https ca-certificates curl gnupg2 wget software-properties-common gdebi firewalld  
 
-**3. Configure firewall.**  
+**3. Start and configure firewall.**
 
+  **Check firewall status**  
+  
+    systemctl status firewall
+    
+  If the firewall is not running, enable and start _firewalld_
+       
+    systemctl enable firewalld.service
+    systemctl start firewalld.service  
+
+   **Open docker-ce ports**.  
+    
     firewall-cmd --zone=public --permanent --add-port=1000/tcp  
     firewall-cmd --zone=public --permanent --add-port=2375/tcp  
     firewall-cmd --zone=public --permanent --add-port=2376/tcp  
@@ -81,9 +92,9 @@ If docker fails to start, check that **docker.service** is running
 
     systemctl status docker.service  
 
-If it is not running, repeat steps **8** and **9** at least once - sometimes, the first reboot of Debian does not always enable the service. 
+If it is not running, repeat steps **8** and **9** at least once - sometimes, the first reboot of Debian does not always enable the service.  
 
-**9. Cleanup **  
+**10. Cleanup **  
 
     rm *.deb  
     docker rmi hello-world  
@@ -192,8 +203,11 @@ Goto the docker-compose releases page (https://github.com/docker/compose/release
     <td><a href="https://blog.rendle.io">The Codeface</a></td>  
   </tr>
 
-</table>
+</table>  
 
-<br><hr><br>
+____  
+
+[Home&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/ewsdocker.github.io/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Debian9-Docker18-UserNs](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
+
 
 
