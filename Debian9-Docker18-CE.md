@@ -48,14 +48,14 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 **Example**:  
 
 <ul>  
-The url for the newest package at the time of this writing (May 17, 2018) is  
+The <b>url</b> for the newest package at the time of this writing (May 17, 2018) is  
 </ul>  
 
     https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_18.03.1~ce-0~debian_amd64.deb  
 
 
 <ul>  
-Using the url above, the following commands will download and install the selected <b>docker-ce</b> package:  
+Using the <b>url</b> above, the following commands will download and install the selected <b>docker-ce</b> package:  
 </ul>  
 
     wget https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_18.03.1~ce-0~debian_amd64.deb
