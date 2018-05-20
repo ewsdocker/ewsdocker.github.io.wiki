@@ -41,10 +41,10 @@ The following procedure appears to work, and is use on _Debian 9.2 using docker-
 Add the following:  
 
     {  
-    “userns-remap”: “<user>”  
+        “userns-remap”: “user-name”  
     }  
 
-where _<user>_ is the user being added to _subuid_ and _subgid_.
+where _user-name_ is the user being added to _subuid_ and _subgid_.
 
 Note: Use comma (,) to separate entries in daemon.json.
 
@@ -74,7 +74,7 @@ For example,
     jay:1002:65536  
     jay:100000:65536  
 
-where _1002_ is the _group-id of the **docker** group_, instead of the **user-group** id.  
+where <i>1002</i> is the <i>group-id of the <b>docker</b> group</i>, instead of the <b>user-group</b> id.  
 
 **4. Reboot to install the changes.**  
 
@@ -111,3 +111,5 @@ the first output should show ownership by **user-name:docker-group**, and the se
 For the examples above, the output should show owned by **jay:docker** and **1000:1002**.  
 
 ____  
+[Debian9-Docker17-CE&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Home](https://github.com/ewsdocker/ewsdocker.github.io/wiki)  
+

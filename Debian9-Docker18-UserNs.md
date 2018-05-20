@@ -261,5 +261,8 @@ To disable the Docker user namespace remapping on a container basis, add the fol
     <td><a href="http://man7.org">man7.org</a></td>
   </tr>
 
-</table>
+</table>  
+
+____  
+[Debian9-Docker18-CE&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Home](https://github.com/ewsdocker/ewsdocker.github.io/wiki)  
 
