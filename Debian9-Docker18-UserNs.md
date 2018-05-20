@@ -10,7 +10,7 @@
       <ul>This document applies to <b>Docker version 18.01</b>, and newer, on <b>Debian 9</b>.
 <br>
 <br>
-For <b>Docker Version 17</b>, goto the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker78-UserNs">Enable Docker v.17 User-Namespaces on Debian 9</a> Wiki page.
+For <b>Docker Version 17</b>, goto the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs">Enable Docker v.17 User-Namespaces on Debian 9</a> Wiki page.
       </ul> 
     </td>
     <td>&nbsp;&nbsp;</td>
@@ -18,6 +18,8 @@ For <b>Docker Version 17</b>, goto the <a href="https://github.com/ewsdocker/ews
 </table>  
 
 For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the _Resources_ list at the end of this document.  
+
+<hr>  
 
 #### Enable Docker User-Namespaces  
 
@@ -43,18 +45,26 @@ For a detailed discussion of how **Linux and Docker User-Namespaces** works, ref
 **1. Login as root**  
 
 <ul>  
-Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
+Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.  
 </ul>  
 
 **2. Enable user-namespaces**  
 
-Debian ships with user-namespaces included in the kernel, but it is not enabled by default on older distributions.  The following 2 lines will enable the _unprivileged user-namespaces_:
+**Debian 9** ships with _user-namespaces_ included in the kernel, but it is not enabled by default on older distributions.  The following line will show the current status:
 
-    sysctl -w kernel.unprivileged_userns_clone=1
+    /sbin/sysctl kernel.unprivileged_userns_clone  
+
+If the value is 0 (zero), execute the following 2 lines to enable the _unprivileged user-namespaces_ and reload /proc:  
+
+    /sbin/sysctl -w kernel.unprivileged_userns_clone=1  
     service procps restart  
 
+**3. Create docker remap user**:
 
-**3. Edit the file /etc/docker/daemon.json**
+    adduser --no-create-home --disabled-password --disabled-login dockremap  
+    usermod -L -e1 dockremap  
+
+**4. Edit the file /etc/docker/daemon.json**
 
 Add the following:  
 
@@ -66,9 +76,9 @@ where "user-name" is a user in the _/etc/passwd_ file.
 
 Note: Use comma (,) to separate entries in daemon.json.
 
-**4. Configure subordinate user identifiers**  
+**5. Configure subordinate user identifiers**  
 
-Edit the file **/etc/subuid** and add user id's to be mapped, as shown below.  
+Edit the file **/etc/subuid** and add user id's to be mapped, as shown below, if they don't already exist.  
 
 The format of the **/etc/subuid** file is  
 
@@ -79,9 +89,11 @@ For example,
     jay:1000:1  
     jay:100000:65536  
 
-**5. Configure subordinate group identifiers**  
+The first line maps the **root** user in the _docker container_ to user id **1000** in the _docker host_ (refer to <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a> for an explanation).
 
-Edit the file **/etc/subgid** and add user group id's to be mapped, as shown below.  
+**6. Configure subordinate group identifiers**  
+
+Edit the file **/etc/subgid** and add user group id's to be mapped, as shown below, if they don't already exist.  
 
 The format of the **/etc/subgid** file is  
 
@@ -89,27 +101,23 @@ The format of the **/etc/subgid** file is
 
 For example,  
 
-    jay:1002:65536  
+    jay:1001:65536  
     jay:100000:65536  
 
-where _1002_ is the _group-id of the **docker** group_, instead of the **user-group** id.  
+where <i>1001</i> is the <i>group-id of the <b>docker</b> group</i>, instead of the <b>user-group</b> id (refer to <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a> for an explanation).
 
-**6. Reboot to install the changes.**  
+**5. Reboot**  
 
-______
+<hr>  
 
-**Test user-remapping**
+#### Test user-remapping
 
 
-**1. Login as root**  
-
-Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
-
-**2. Download and start a simple command-shell container**
+**1. Download and start a simple command-shell container**
 
     docker run -it --name=shell --rm -v /tmp:/testdir alpine:latest /bin/sh  
 
-**3. At the # prompt, create a file** 
+**2. At the # prompt, create a file** 
 
     touch /testdir/testfile  
 
@@ -129,7 +137,7 @@ Check the file ownership of the newly created **/tmp/testfile**
 
 the first output should show ownership by **user-name:docker-group**, and the second output should show ownership by **user-id:docker-group-id**.  
 
-For the examples above, the output should show owned by **jay:docker** and **1000:1002**.  
+For the examples above, the output should show owned by **jay:docker** and **1000:1001**.  
 
 ____  
 

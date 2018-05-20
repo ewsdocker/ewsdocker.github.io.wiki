@@ -78,10 +78,11 @@ where _1002_ is the _group-id of the **docker** group_, instead of the **user-gr
 
 **4. Reboot to install the changes.**  
 
-______
-**Test user-remapping**
+______  
 
-**Login as a user for the following tests**
+#### Test user-remapping  
+
+Login as a **user** for the following tests
 
 **1. Download and start a simple command-shell container**
 
