@@ -24,15 +24,20 @@ For example:
 
 ONLY the first iso image in the 3-image DVD group is required.  
 
-- When the download completes, create a boot DVD and then boot it up.  After the installation is started, when  the Choose Software to Install screen appears, select the following items:  
+- When the download completes, create a boot DVD and then boot it up.  
+
+After the installation is started, when  the Choose Software to Install screen appears, select the following items:  
+
 
     Standard system utilities  
+
 
 - Press continue to complete the installation;  
 
 - Eject the installation cd/dvd and reboot  
 
-<b>Install additional utilities</b>  
+<b><u>Install additional utilities</u></b>  
+
 
 - Re-insert the original installation cd/dvd  
 
