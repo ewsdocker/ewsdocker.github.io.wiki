@@ -185,25 +185,25 @@ Install <i>linux kernel</i> support files for <b>VirtualBox</b>,
 
     apt-get install dkms  
 
-Insert the VirtualBox Guest Additions DVD in the dvd drive  
+Insert the <b>VirtualBox Guest Additions DVD</b> in the dvd drive  
 
 Change to the mounted device  
 
     cd /media/cdrom0
 
-and run the Guest Additions installer
+and run the <i>Guest Additions Installer</i>
 
     sh ./VBoxLinuxAdditions.run
 
-When it is completed, unmount / remove the VirtualBox Guest Additions DVD;
+When it is completed, unmount / remove the <b>VirtualBox Guest Additions DVD</b>;
 
-To enable access to VirtualBox resources, on a per-user basis,
+To enable access to <b>VirtualBox</b> resources, on a per-user basis,
 
     usermod -aG vboxsf <user name>
 
 Reboot.
 
-<b><u>Install the Google Chrome browser</u></b>
+<b><u>Install the <b>Google Chrome</b> browser</u></b>
 
 cd to the download directory and run the following command:
 
