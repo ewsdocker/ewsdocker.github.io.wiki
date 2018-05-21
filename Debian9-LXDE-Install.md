@@ -12,6 +12,7 @@ In the following, login as root or use sudo before restricted commands.
 
 - Download the latest Debian 9.4 DVD. Goto the Debian release repository at  
 
+
     http://www.debian.org/releases/stable/debian-installer/  
 
 
