@@ -45,7 +45,9 @@ After the installation is started, when  the Choose Software to Install screen a
 
     apt update  
 
-- Edit the file /etc/apt/sources.list and comment out the cd repository, as follows:  
+- Edit the file <b>/etc/apt/sources.list</b>  
+
+Comment out the cd repository, as follows:  
 
     #deb cdrom:  
 
