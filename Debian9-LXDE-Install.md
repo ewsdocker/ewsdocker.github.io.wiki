@@ -1,10 +1,10 @@
 ## Debian 9 + LXDE Desktop  
 
-<b><u>Install Debian 9.4 DVD</u></b>  
-
 Refer to the resources listed at the end of this document for a list of additional resources and articles.  
 
 <hr>  
+
+<b><u><h2>Install Debian 9.4 DVD</h2></u></b>  
 
 <b><u>Log-in as root</u></b>
 
@@ -36,7 +36,7 @@ Press continue to complete the installation;
 
 Eject the installation cd/dvd and reboot  
 
-<b><u>Install additional utilities</u></b>  
+<b><u><h2>Install additional utilities</h2></u></b>  
 
 
 Re-insert the original installation cd/dvd  
@@ -68,11 +68,11 @@ Install utilities
 
 Eject the cd/dvd installation disk and reboot  
 
-<b><u>Create sudo users</u></b>  
+<b><u><h2>Create sudo users</h2></u></b>  
 
     usermod -aG sudo <username>  
 
-<b><u>Setup NetworkManager</b></u>  
+<b><u><h2>Setup NetworkManager</h2></b></u>  
 
 Edit the <b><i>/etc/NetworkManager/NetworkManager.conf</i></b> file and change the managed setting to <b>true</b>.  
 
@@ -83,7 +83,7 @@ Restart the <b>NetworkManager</b>
 
     systemctl restart NetworkManager
 
-<b><u>Setup network adapters</u></b>
+<b><u><h2>Setup network adapters</h2></u></b>
 
 Edit the file <b><i>/etc/network/interfaces</i></b>, modify the **enp0s3** interface definition, and configure additional interfaces, as follows:
 
@@ -123,7 +123,7 @@ Restart the <b>NetworkManager</b>
 
     systemctl restart NetworkManager  
 
-<b><u>Edit the local /etc/hosts file</u></b>  
+<b><u><h2>Edit the local /etc/hosts file</h2></u></b>  
 
     127.0.0.1		localhost  
     
@@ -136,7 +136,7 @@ Restart the <b>NetworkManager</b>
     apt update  
     apt upgrade  
 
-<b><u>Setup FirewallD.</u></b>  
+<b><u><h2>Setup FirewallD.</h2></u></b>  
 
 Enable <i>firewalld</i>  
 
@@ -164,22 +164,22 @@ Reboot and check the firewall status:
     icmp-blocks:  
     rich rules:  
 
-<b><u>Install X-11 Server</u></b> (optional).
+<b><u><h2>Install X-11 Server</h2></u></b> (optional).
 
     apt update  
     apt install xorg chameleon-cursor-theme comixcursors-lefthanded comixcursors-lefthanded-opaque comixcursors-righthanded comixcursors-righthanded-opaque  
     reboot  
 
-<b><u>Install LXDE desktop</u></b> (optional).
+<b><u><h2>Install LXDE desktop</h2></u></b> (optional).
 
-<b><U>NOTE</U></B>: X-11 Server <I>MUST</I> be installed first.
+<b><u><h2>NOTE</h2></u></b>: X-11 Server <I>MUST</I> be installed first.
 
 Install the <b>Lightweight X-11 Desktop Environment</b>, <b>LXDE</b> (installs <i>openbox</i> and <i>lightdm</i>)
 
     apt-get install lxde
     reboot
 
-<b><u>Install VirtualBox Client</u></b> (VirtualBox Guests only).
+<b><u><h2>Install VirtualBox Client</h2></u></b> (VirtualBox Guests only).
 
 Install <i>linux kernel</i> support files for <b>VirtualBox</b>,  
 
@@ -203,7 +203,7 @@ To enable access to <b>VirtualBox</b> resources, on a per-user basis,
 
 Reboot.
 
-<b><u>Install the <b>Google Chrome</b> browser</u></b>
+<b><u><h2>Install the <b>Google Chrome</b> browser</h2></u></b>
 
 cd to the download directory and run the following command:
 
@@ -219,18 +219,18 @@ Cleanup.
 
 Reboot.
 
-<b><u>Switching to Console Mode</u></b>  
+<b><u><h2>Switching to Console Mode</h2></u></b>  
 
     systemctl set-default multi-user.target  
     reboot
 
-<b><u>Switching to GUI Mode</u></b>  
+<b><u><h2>Switching to GUI Mode</h2></u></b>  
 
     systemctl set-default graphical.target  
     reboot
 
 <table>  
-  <caption><h2><u>Resources</u></h4></caption>  
+  <caption><h2><u>Resources</u></h2></caption>  
   <tr>  
     <th colspan=3>  
       <br><u>Debian 9 Installation</u><br>  
