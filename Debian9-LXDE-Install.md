@@ -229,6 +229,88 @@ Reboot.
     systemctl set-default graphical.target  
     reboot
 
+<table>  
+  <caption><h2><u>Resources</u></h4></caption>  
+  <tr>  
+    <th colspan=3>  
+      <br><u>Debian 9 Installation</u><br>  
+    </th>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://www.howtoforge.com/tutorial/debian-minimal-server/"><b>How to install a Debian 9 (Stretch) Minimal Server</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://www.howtoforge.com">Howto Forge</a></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://www.tecmint.com/installation-of-debian-9-minimal-server/"><b>Installation of Debian 9 (Stretch) Minimal Server</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://www.tecmint.com">TechMint</a></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="http://www.itzgeek.com/how-tos/linux/debian/how-to-install-debian-9-stretch-step-by-step-tutorial-with-screenshots.html"><b>How to install Debian 9 Stretch – Step by Step Tutorial with Screen Shots</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="http://www.itzgeek.com">Itz Geek</a></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://fixmynix.com/step-by-step-debian-minimal-install-guide/"><b>Debian minimal install guide step-by-step by Arnad Satapathi</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://fixmynix.com">FixMyNix</a></td>  
+  </tr>  
+
+  <tr>  
+    <th colspan="3"><br><u>Debian 9 Desktop Installation</u></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://wiki.lxde.org/en/Main_Page"><b>Welcome to the LXDE Wiki</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://wiki.lxde.org">LXDE Wiki</a></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://wiki.debian.org/Xfce"><b>How to install Xfce</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://wiki.debian.org/">Debian Wiki</a></td>  
+  </tr>  
+
+  <tr>  
+    <td colspan="3"><br><center><b><u>Debian 9 Network Setup</u></b></center></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://wiki.debian.org/NetworkConfiguration"><b>NetworkConfiguration</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://wiki.debian.org">Debian Wiki</a></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://wiki.debian.org/NetworkManager"><b>NetworkManager</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://wiki.debian.org">Debian Wiki</a></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="http://www.firewalld.org/documentation/howto/open-a-port-or-service.html"><b>FirewallD – Open a Port or Service</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="http://www.firewalld.org">FirewallD</a></td>  
+  </tr>  
+
+  <tr>  
+    <th colspan="3"><br><u>Debian 9 Internet</u></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://linuxconfig.org/google-chrome-web-browser-installation-on-debian-9-stretch-linux"><b>Google Chrome Web Browser Installation</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://linuxconfig.org">LinuxConfig.ORG</a></td>  
+  </tr>  
+
+</table>  
+       
 ____  
 
 [Home&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/ewsdocker.github.io/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Debian9-Docker18-UserNs](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
