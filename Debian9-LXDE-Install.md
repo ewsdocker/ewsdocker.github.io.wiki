@@ -12,7 +12,8 @@ In the following, login as root or use sudo before restricted commands.
 
 - Download the latest Debian 9.4 DVD. Goto the Debian release repository at  
 
-    Debian Installer  
+    http://www.debian.org/releases/stable/debian-installer/  
+
 
 and select an appropriate image for the download.  The amd64-DVD-1 iso image is recommended.  
 
@@ -117,92 +118,87 @@ ONLY the first iso image in the 3-image DVD group is required.
 
 **Edit the local /etc/hosts file**  
 
-    127.0.0.1		localhost
+    127.0.0.1		localhost  
     
-    192.168.0.254		debserver.internet.lan	debserver
-    192.168.1.254		debserver.intnet.lan
-    192.168.2.254		debserver.hostnet.lan
+    192.168.0.254		debserver.internet.lan	debserver  
+    192.168.1.254		debserver.intnet.lan  
+    192.168.2.254		debserver.hostnet.lan  
 
-**Update / Upgrade the Linux Kernel.**
+**Update / Upgrade the Linux Kernel.**  
+
+    apt update  
+    apt upgrade  
+
+**Setup FirewallD.**  
+
+- Enable firewalld
+
+    systemctl enable firewalld.service
+    systemctl start firewalld.service
+
+- Open some ports.
+
+    firewall-cmd --zone=public --permanent --add-service=http
+    firewall-cmd --zone=public --permanent --add-service=https
+    firewall-cmd --zone=public --permanent --add-port=8000/tcp
+    firewall-cmd --reload
+
+- Reboot and check the firewall status:
+
+    #sudo firewall-cmd --zone=public --list-all
+
+    public (default, active)
+    interfaces: enp0s3 enp0s8 enp0s9
+    sources: 
+    services: http https ssh
+    ports: 8000/tcp
+    masquerade: no
+    forward-ports: 
+    icmp-blocks: 
+    rich rules:  
+
+**Install X-11 Server** (optional).
+
+    apt update
+    apt install xorg chameleon-cursor-theme comixcursors-lefthanded comixcursors-lefthanded-opaque comixcursors-righthanded comixcursors-righthanded-opaque
+    reboot
+
+**Install LXDE desktop** (optional).
+
+<b><U>NOTE</U></B>: X-11 Server <I>MUST</I> be installed first.
+
+- Install the Lightweight X-11 Desktop Environment, LXDE (installs openbox and lightdm)
+
+    apt-get install lxde
+    reboot
+
+**Install VirtualBox Client** (VirtualBox Guests only).
+
+- Install linux kernel support files for VirtualBox,  
+
+    apt-get install dkms  
+
+- Install the VirtualBox Guest Additions.  
+
++ Insert the VirtualBox Guest Additions DVD in the dvd drive  
+
++ Change to the mounted device  
+
+    cd /media/cdrom0
+
+and run the Guest Additions installer
+
+    sh ./VBoxLinuxAdditions.run
+
+  + When it is completed, unmount / remove the VirtualBox Guest Additions DVD;
+
+  + To enable access to VirtualBox resources, on a per-user basis,
+
+    usermod -aG vboxsf <user name>
+
+  + Reboot.
        
-           apt update
-           apt upgrade
-           
-     8. Setup FirewallD.
-           
-         a) Enable firewalld
-       
-              systemctl enable firewalld.service
-              systemctl start firewalld.service
-              
-         b) Open some ports.
-              
-              firewall-cmd --zone=public --permanent --add-service=http
-              firewall-cmd --zone=public --permanent --add-service=https
-              firewall-cmd --zone=public --permanent --add-port=8000/tcp
-              firewall-cmd --reload
-           
-         c) Reboot and check the firewall status:
-           
-           #sudo firewall-cmd --zone=public --list-all
-           
-           public (default, active)
-           interfaces: enp0s3 enp0s8 enp0s9
-           sources: 
-           services: http https ssh
-           ports: 8000/tcp
-           masquerade: no
-           forward-ports: 
-           icmp-blocks: 
-           rich rules: 
-       
-     9. Reboot
-       
-     10. Install X-11 Server (optional)
-       
-           apt update
-           
-           apt install xorg chameleon-cursor-theme comixcursors-lefthanded comixcursors-lefthanded-opaque comixcursors-righthanded comixcursors-righthanded-opaque
-           
-           reboot
-       
-     11. Install LXDE desktop (optional)
-       
-       NOTE: X-11 Server should be installed first
-       
-         a) Install the Lightweight X-11 Desktop Environment, LXDE (installs openbox and lightdm)
-              
-                  apt-get install lxde
-              
-         b) reboot.
-           
-     12. Install VirtualBox Client (optional – VirtualBox Guests only):
-       
-         a) Install linux kernel support files for VirtualBox,
-           
-              apt-get install dkms
-       
-         b) Install the VirtualBox Guest Additions.
-           
-            ▪ Insert the VirtualBox Guest Additions DVD in the dvd drive
-              
-            ▪ Change to the mounted device
-              
-                  cd /media/cdrom0
-              
-              and run the Guest Additions installer
-              
-                  sh ./VBoxLinuxAdditions.run
-              
-            ▪  When it is completed, unmount / remove the VirtualBox Guest Additions DVD;
-              
-            ▪ To enable access to VirtualBox resources, on a per-user basis,
-              
-                  usermod -aG vboxsf <user name>
-              
-            ▪ Reboot.
-       
-     13. Install the Google Chrome browser (it’s self-contained flash plugin works, firefox/chromium does not)
+**Install the Google Chrome browser**
               
          a) cd to the download directory and run the following command:
        
