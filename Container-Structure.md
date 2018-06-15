@@ -4,6 +4,10 @@
 
 [[/images/scripts-1.png|structure]]  
 
-<img src="http://./images/scripts-1.png" alt="structure">
+<hr>
+<br>
 
+<img src="images/scripts-1.png" alt="structure">
+
+<br>
 <hr>
