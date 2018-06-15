@@ -2,12 +2,13 @@
 
 
 
-[[/images/scripts-1.png|structure]]  
+    [[/images/scripts-1.png|structure]]  
 
-<hr>
-<br>
 
-<img src="images/scripts-1.png" alt="structure">
+<hr>  
+<br>  
 
-<br>
-<hr>
+<img src="images/scripts-1.png" alt="structure">  
+
+<br>  
+<hr>  
