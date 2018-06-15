@@ -4,6 +4,12 @@ Refer to the resources listed at the end of this document for a list of addition
 
 <hr>  
 
+In the following discussion, the computer is an <b>AMD-64</b> 4 x Quad-core CPU gaming system with 16 GB memory and 3 network adapters.  
+
+The system will be configured as a network bridge and server.  The bridge will  allow authorized traffic to pass from the Internet adapter to either one, or both, of the local network adapters, providing network traffic isolation.  
+
+<hr>  
+
 <b><u><h2>Install Debian 9.4 DVD</h2></u></b>  
 
 <b><u>Log-in as root</u></b>
@@ -22,7 +28,8 @@ and select an appropriate image for the download.  The <i>amd64-DVD-1</i> iso im
 
     http://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-9.4.0-amd64-DVD-1.iso
 
-<i>ONLY</i> the first iso image in the 3-image DVD group is required.  
+
+<i>ONLY</i> the first iso image in the 3-image DVD group is required if the Internet is available during installation.  
 
 When the download completes, create a boot DVD and then boot it up.  
 
@@ -172,7 +179,7 @@ Reboot and check the firewall status:
 
 <b><u><h2>Install LXDE desktop</h2></u></b> (optional).
 
-<b><u><h2>NOTE</h2></u></b>: X-11 Server <I>MUST</I> be installed first.
+<b><u><h2>NOTE</h2></u></b>X-11 Server <i>MUST</i> be installed first.
 
 Install the <b>Lightweight X-11 Desktop Environment</b>, <b>LXDE</b> (installs <i>openbox</i> and <i>lightdm</i>)
 
