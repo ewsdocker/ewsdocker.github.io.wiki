@@ -10,7 +10,7 @@
 <hr>  
 <br>  
 
-<img src="images/scripts-1.png" alt="structure" borders="2">  
+<img src="images/scripts-1.png" alt="structure" border="2">  
 
 <br>  
 <hr>  
