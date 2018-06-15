@@ -1,11 +1,16 @@
 <u><h2>Debian Container Structure</h2></u>
 
 
-<ul>
-
-   [[/images/scripts-1.png|structure]]  
-
-</ul>  
+<table>
+ <tr>
+  <td>
+  [[/images/scripts-1.png|structure]]  
+  </td>
+  <td>
+  The container's basic structure...
+  </td>
+ </tr>
+</table>  
 
 <hr>  
 <br>  
