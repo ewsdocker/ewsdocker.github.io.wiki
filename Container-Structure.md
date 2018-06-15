@@ -1,9 +1,11 @@
 <u><h2>Debian Container Structure</h2></u>
 
 
+<ul>
 
-    [[/images/scripts-1.png|structure]]  
+   [[/images/scripts-1.png|structure]]  
 
+</ul>  
 
 <hr>  
 <br>  
