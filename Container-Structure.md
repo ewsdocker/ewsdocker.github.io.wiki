@@ -23,7 +23,7 @@ The <b><i>etc</i></b> and <b><i>var</i></b> folders contain system supervisor an
 The <b>usr</b> folder is used to <i>personalize</i> the container.  
 
 
-   [[/images/scripts-1.png|structure]]  
+   [[/images/scripts-usr-local.png|structure]]  
 
 
 </li>  
