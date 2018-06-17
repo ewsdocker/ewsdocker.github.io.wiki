@@ -13,11 +13,13 @@ To accomplish this, the <b>Dockerfile</b> copies the contents of an image folder
 
 In the standard container, these folders are copied <b><i>after</i></b> installing all of the container packages, and will <b><i>overlay</i></b> the contents of duplicate files with those in the copied folders.  
 
+
     COPY scripts/. /  
+
 
 If this statement is moved to a position in the <b>Dockerfile <i>before</i></b>, the installion of the container packages will <b><i>overlay</i></b> any duplicate files.  
 
-The structure is created by <b>ewsdocker/debian-base</b>.  The <b><i>etc</i></b> and <b><i>var</i></b> folders are contain system supervisor and initialization files, and are discussed in detail in the [ewsdocker/debian-base](https://github.com/ewsdocker/debian-base/wiki) documentation.  
+The structure is created by <b>ewsdocker/debian-base</b>.  The <b><i>etc</i></b> and <b><i>var</i></b> folders contain system supervisor and initialization files, and are discussed in more detail in the [ewsdocker/debian-base](https://github.com/ewsdocker/debian-base/wiki) documentation.  
 
 </ul>  
 
