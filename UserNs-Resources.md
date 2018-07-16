@@ -1,6 +1,3 @@
-<br>
-<h2> Linux LXC and Docker User Namespaces Resources</h2>  
-
 <table>
   <caption><h3>Resources</h3></caption>
   <tr>
