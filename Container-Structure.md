@@ -18,9 +18,10 @@ If this statement is moved to a position in the <b>Dockerfile <i>before</i></b>,
 The <b><i>etc</i></b> and <b><i>var</i></b> folders contain system supervisor and initialization files, and are discussed in more detail in the [ewsdocker/debian-base](https://github.com/ewsdocker/debian-base/wiki) documentation.  
 
 </li>
+
 <li><u><h4>The <i>usr</i> folder contents</h4></u>  
 
-The <b>usr</b> folder is used to <i>personalize</i> the container.  
+The <b>usr</b> folder is used to <i>personalize</i> the container.  The following image illustrates the basic configuration to use the <b>Debian-Container-Runner</b>, taken from the <b>ewsdocker/debian-eclipse-php</b> docker container:
 
 
    [[/images/scripts-usr-local.png|structure]]  
