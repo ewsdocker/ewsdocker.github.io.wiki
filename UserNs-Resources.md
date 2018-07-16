@@ -1,5 +1,5 @@
 <table>
-  <caption><h3>Resources</h3></caption>
+  <caption><b>Resources</b></caption>
   <tr>
     <th colspan=3>
       <br>
@@ -119,7 +119,3 @@
 </table>  
 <br>  
 <br>  
-
-____  
- 
-
