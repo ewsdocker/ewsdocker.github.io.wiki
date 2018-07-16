@@ -14,13 +14,8 @@ ____
 
 <b><u>Enable Docker user namespaces</u></b>  
 
-<<<<<<< HEAD
 - [Docker-CE 18](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
 - [Docker-CE 17](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs)  
-=======
-- [Docker 18 User Namespaces](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
-- [Docker 17 User Namespaces](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs)  
->>>>>>> 51841a1ce836451eea70080221730fc33d8d87fe
 
 ____  
 
