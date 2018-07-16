@@ -7,14 +7,14 @@ ____
 
 ____  
 
-<b><u>Docker-CE 18</u></b>  
+<b><u>Install Docker-CE</u></b>  
 
-- [Install](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)  
+- [Docker-CE 18](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)  
+- [Docker-CE 17](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)  
+
+<b><u>Enable Docker user namespaces</u></b>  
+
 - [User Remapping](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
-
-<b><u>Docker-CE 17</u></b>  
-
-- [Install](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)  
 - [User Remapping](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs)  
 
 ____  

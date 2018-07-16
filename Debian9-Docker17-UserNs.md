@@ -29,7 +29,7 @@ For <b>Docker Version 18.01 or newer</b>, goto the <a href="https://github.com/e
   </tr>
 </table>
 
-For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs">Enable Docker v.18 User-Namespaces on Debian 9.4</a> Wiki page document.  
+For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">Linux LXC and Docker User Namespaces Resources</a> wiki page.  
 
 In particular, <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a>, at <a href="https://www.jujens.eu/">Jujens Blog</a>, is an excellent reference.  
 ______  
@@ -109,6 +109,10 @@ Check the file ownership of the newly created **/tmp/testfile**
 the first output should show ownership by **user-name:docker-group**, and the second output should show ownership by **user-id:docker-group-id**.  
 
 For the examples above, the output should show owned by **jay:docker** and **1000:1002**.  
+
+____  
+
+For additional information about <b>Docker</b> <i>user namespace</i>s or Linux LXC <i>user namespace</i>s, refer to the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">Linux LXC and Docker User Namespaces Resources</a> wiki page.  
 
 ____  
 [Debian9-Docker17-CE&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Home](https://github.com/ewsdocker/ewsdocker.github.io/wiki)  

@@ -17,7 +17,7 @@ For <b>Docker Version 17</b>, goto the <a href="https://github.com/ewsdocker/ews
   </tr>
 </table>  
 
-For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the _Resources_ list at the end of this document.  
+For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">Linux LXC and Docker User Namespaces Resources</a> wiki page.  
 
 <hr>  
 
