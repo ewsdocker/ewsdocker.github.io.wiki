@@ -1,4 +1,4 @@
-<u><h3>Docker User Namespace Overview</h3></u>
+<u><h2>Docker User Namespace Overview</h2></u>
 
 The newer Linux releases (post 3.8) ship with <b>LXC</b>, a userspace interface for the Linux kernel containment features, including <i>kernel namespaces</i> (<i>ipc</i>, <i>uts</i>, <i>mount</i>, <i>pid</i>, <i>network</i> and <i>user</i>).  Using a built-in <b>API</b> and simple tools, <i>LXC</i> allows users to easily create and manage system and/or application containers.
 
