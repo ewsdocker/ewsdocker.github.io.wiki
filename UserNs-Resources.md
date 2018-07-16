@@ -1,5 +1,5 @@
 <br>
-<center><h2> Linux LXC and Docker User Namespaces Resources</h2></center>  
+<h2> Linux LXC and Docker User Namespaces Resources</h2>  
 
 <table>
   <caption><h3>Resources</h3></caption>
@@ -9,6 +9,12 @@
       Docker User Namespaces
       <br>
     </th>
+  </tr>
+
+  <tr>
+    <td><a href="https://success.docker.com/article/introduction-to-user-namespaces-in-docker-engine"><b>Introduction to User Namespaces in Docker Engine</b></a></td>
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>
+    <td><a href="https://success.docker.com/">Docker Success Center</a></td>
   </tr>
 
   <tr>
