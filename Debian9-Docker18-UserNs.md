@@ -147,6 +147,9 @@ To disable the Docker user namespace remapping on a container basis, add the fol
 
     --userns=host  
 
+
+____  
+
 For additional information about <b>Docker</b> <i>user namespace</i>s or Linux LXC <i>user namespace</i>s, refer to the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">Linux LXC and Docker User Namespaces Resources</a> wiki page.  
 
 ____  
