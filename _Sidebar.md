@@ -19,5 +19,12 @@ ____
 
 ____  
 
+<b><u>About Docker user namespaces</u></b>  
+
+- [Overview](https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNS-Overview)  
+- [Resources](https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources)  
+
+____  
+
 [GPL v. 3 License](https://github.com/ewsdocker/ewsdocker.github.io/wiki/License)  
 
