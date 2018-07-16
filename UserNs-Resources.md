@@ -1,5 +1,6 @@
+<h3>Linux LXC and Docker User Namespaces Resources</h3>  
+
 <table>
-  <caption><b>Resources</b></caption>
   <tr>
     <th colspan=3>
       <br>
