@@ -15,11 +15,13 @@ The creator of a new <i>user namespace</i> is given a complete set of enabled ca
 <ul>  
 All <b>ewsdocker/debian</b> containers, unless otherwise indicated, are intended to be created on a Linux system configured to support <b>Docker</b> <i>user namespace</i>s.  This means that the container has been designed to run internally as <b>root</b> and externally (in the <b>Docker</b> <i>host</i>) as the calling user.  
 
-To use an <b>ewsdocker/debian</b> container on a system without <b>Docker</b> <i>user namespace</i>s, or to use a Docker container not designed to be used with <i>user namespace</i>s on a system configured to use <b>Docker</b> <i>user namespace</i>s, add the following flag to the **docker create**, **docker run** and/or **docker exec** commands:
+To use an <b>ewsdocker/debian</b> container on a system without <b>Docker</b> <i>user namespace</i>s, or to use a Docker container not designed to be used with <i>user namespace</i>s on a system configured to use <b>Docker</b> <i>user namespace</i>s, add the following flag to the **docker create**, **docker run** and/or **docker exec** commands:  
+<ul>  
 
     --userns=host  
 
 
+</ul>  
 </ul>  
 
 <h3>Additional information</h3>
