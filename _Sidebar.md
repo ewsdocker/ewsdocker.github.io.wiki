@@ -19,6 +19,13 @@ ____
 
 ____  
 
+<b><u>Version Notes</u></b>  
+
+- [debian-base](https://github.com/ewsdocker/ewsdocker.github.io/wiki/history/debian-base)  
+
+
+____  
+
 <b><u>About Docker user namespaces</u></b>  
 
 - [Overview](https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNS-Overview)  
