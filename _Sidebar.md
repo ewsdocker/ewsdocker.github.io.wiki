@@ -21,7 +21,10 @@ ____
 
 <b><u>Version Notes</u></b>  
 
-- [debian-base](https://github.com/ewsdocker/ewsdocker.github.io/wiki/notes-debian-base.md)  
+- [debian-base](https://github.com/ewsdocker/ewsdocker.github.io/wiki/notes-debian-base)  
+- [debian-base-gui](https://github.com/ewsdocker/ewsdocker.github.io/wiki/notes-debian-base-gui)  
+- [debian-openjre](https://github.com/ewsdocker/ewsdocker.github.io/wiki/notes-debian-openjre)  
+- [debian-eclipse-php](https://github.com/ewsdocker/ewsdocker.github.io/wiki/notes-debian-eclipse-php)  
 
 
 ____  
