@@ -16,7 +16,7 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 
   **Check firewall status**  
   
-    systemctl status firewall
+    systemctl status firewalld
     
   If the firewall is not running, enable and start _firewalld_
        
