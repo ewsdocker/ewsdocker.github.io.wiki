@@ -71,6 +71,10 @@ Note: Use a comma (,) to separate entries in daemon.json.
 
 **4. Reboot and sign in as root (sudo -s).**
 
+This step will create the default user, **dockremap**.  
+
+However, in **Debian 9** and **docker-ce 18.06** or older, the following step is still required.
+
 **5. Edit the file /etc/docker/daemon.json**
 
 Modify the userns-remap entry:  
@@ -131,7 +135,7 @@ where <i>1001</i> is the <i>group-id of the <b>docker</b> group</i>, instead of 
     ls -l /testdir/testfile  
     ls -ln /testdir/testfile  
 
-The first output should show ownership by **root:root**, and the second output should show ownership by **1:1**.  
+The first output should show ownership by **root:root**, and the second output should show ownership by **0:0**.  
 
 **5. Exit the docker container (exit)**  
 
