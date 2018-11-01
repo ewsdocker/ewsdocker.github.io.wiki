@@ -69,7 +69,7 @@ Edit the file /etc/docker/daemon.json** and add the following:
 
 Note: Use a comma (,) to separate entries in daemon.json.
 
-**4. Reboot and sign in as root (sudo -s).
+**4. Reboot and sign in as root (sudo -s).**
 
 **5. Edit the file /etc/docker/daemon.json**
 
