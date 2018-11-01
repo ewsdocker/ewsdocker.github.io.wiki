@@ -61,22 +61,27 @@ If the value is 0 (zero), execute the following 2 lines to enable the _unprivile
 
 **3. Create docker remap user**:
 
-    adduser --no-create-home --disabled-password --disabled-login dockremap  
-    usermod -L -e1 dockremap  
+Edit the file /etc/docker/daemon.json** and add the following:  
 
-**4. Edit the file /etc/docker/daemon.json**
+    {  
+        “userns-remap”: “default”  
+    }  
 
-Add the following:  
+Note: Use a comma (,) to separate entries in daemon.json.
+
+**4. Reboot and sign in as root (sudo -s).
+
+**5. Edit the file /etc/docker/daemon.json**
+
+Modify the userns-remap entry:  
 
     {  
         “userns-remap”: “user-name”  
     }  
 
-where "user-name" is a user in the _/etc/passwd_ file.
+where "user-name" is a user (e.g. - _you_) in the _/etc/passwd_ file.
 
-Note: Use comma (,) to separate entries in daemon.json.
-
-**5. Configure subordinate user identifiers**  
+**6. Configure subordinate user identifiers**  
 
 Edit the file **/etc/subuid** and add user id's to be mapped, as shown below, if they don't already exist.  
 
@@ -91,7 +96,7 @@ For example,
 
 The first line maps the **root** user in the _docker container_ to user id **1000** in the _docker host_ (refer to <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a> for an explanation).
 
-**6. Configure subordinate group identifiers**  
+**7. Configure subordinate group identifiers**  
 
 Edit the file **/etc/subgid** and add user group id's to be mapped, as shown below, if they don't already exist.  
 
@@ -106,7 +111,7 @@ For example,
 
 where <i>1001</i> is the <i>group-id of the <b>docker</b> group</i>, instead of the <b>user-group</b> id (refer to <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a> for an explanation).
 
-**5. Reboot**  
+**8. Reboot**  
 
 <hr>  
 
