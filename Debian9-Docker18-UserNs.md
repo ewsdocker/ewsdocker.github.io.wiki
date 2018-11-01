@@ -56,7 +56,7 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 
 If the value is 0 (zero), execute the following 2 lines to enable the _unprivileged user-namespaces_ and reload /proc:  
 
-    /sbin/sysctl -w kernel.unprivileged_userns_clone=1  
+    echo 'kernel.unprivileged_userns_clone=1' > /etc/sysctl.d/00-local-userns.conf
     service procps restart  
 
 **3. Create docker remap user**:
