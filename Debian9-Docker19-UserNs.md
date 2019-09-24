@@ -1,3 +1,19 @@
+<table border=0>
+  <tr>
+    <th colspan="3">NOTICE</th>
+  </tr>
+  <tr>
+    <td>&nbsp;&nbsp;</td>
+    <td align="center">
+      <ul>
+        This page is currently being tested and should be considered as being<br>
+         <br><b>UNDER CONSTRUCTION</b>.
+      </ul> 
+    </td>
+    <td>&nbsp;&nbsp;</td>
+  </tr>
+</table>  
+
 ### Enable Docker v.19 User-Namespaces on Debian 9.11  
 
 <table border=0>
