@@ -6,6 +6,11 @@ The following documents are available:
 
 ____  
 
+<b><u>Docker-CE 19</u></b>  
+
+- [Installing on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-CE)  
+- [Enable User-Namespaces on Debian 9.11](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-UserNs)  
+
 <b><u>Docker-CE 18</u></b>  
 
 - [Installing on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)  
