@@ -10,15 +10,15 @@ The system will be configured as a network bridge and server.  The bridge will  
 
 <hr>  
 
-<b><u><h2>Install Debian 9.4 DVD</h2></u></b>  
+<b><u><h2>Install Debian 9.11 DVD</h2></u></b>  
 
 <b><u>Log-in as root</u></b>
 
 Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
 
-<b><u>Download and Install Debian 9.4 Minimal Spin.</u></b>  
+<b><u>Download and Install Debian 9.11 Minimal Spin.</u></b>  
 
-Download the latest **Debian 9.4** DVD. Goto the Debian release repository at  
+Download the latest **Debian 9.11** DVD. Goto the Debian release repository at  
 
     http://www.debian.org/releases/stable/debian-installer/  
 
@@ -26,7 +26,7 @@ and select an appropriate image for the download.  The <i>amd64-DVD-1</i> iso im
 
 <b>For example</b>:  
 
-    http://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-9.4.0-amd64-DVD-1.iso
+    http://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-9.11.0-amd64-DVD-1.iso
 
 
 <i>ONLY</i> the first iso image in the 3-image DVD group is required if the Internet is available during installation.  
