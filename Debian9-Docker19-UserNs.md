@@ -71,11 +71,11 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 
 **Debian 9** ships with _user-namespaces_ included in the kernel, but it is not enabled by default on older distributions.  The following line will show the current status:
 
-    /sbin/sysctl kernel.unprivileged_userns_clone  
+    sysctl kernel.unprivileged_userns_clone  
 
 If the value is 0 (zero), execute the following 2 lines to enable the _unprivileged user-namespaces_ and reload /proc:  
 
-    echo 'kernel.unprivileged_userns_clone=1' > /etc/sysctl.d/00-local-userns.conf
+    sysctl -w kernel.unprivileged_userns_clone=1
     service procps restart  
 
 **3. Create docker remap user**:
@@ -115,7 +115,8 @@ The format of the **/etc/subuid** file is
 For example,  
 
     jay:1000:1  
-    jay:100000:65536  
+    jay:100000:65536
+    dockremap:165536:65536
 
 The first line maps the **root** user in the _docker container_ to user id **1000** in the _docker host_ (refer to <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a> for an explanation).
 
