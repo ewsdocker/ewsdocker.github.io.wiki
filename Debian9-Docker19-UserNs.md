@@ -6,7 +6,7 @@
     <td>&nbsp;&nbsp;</td>
     <td align="center">
       <ul>
-        This page is currently being tested and should be considered as being<br>
+        This page is currently being tested and should be considered as being
          <br><b>UNDER CONSTRUCTION</b>.
       </ul> 
     </td>
