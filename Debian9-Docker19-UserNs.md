@@ -92,8 +92,6 @@ Note: Use a comma (,) to separate entries in daemon.json.
 
 This step will create the default user, **dockremap**.  
 
-However, in **Debian 9** and **docker-ce 18.06** or older, the following step is still required.
-
 **5. Edit the file /etc/docker/daemon.json**
 
 Modify the userns-remap entry:  
@@ -180,7 +178,4 @@ To disable the Docker user namespace remapping on a container basis, add the fol
 ____  
 
 For additional information about <b>Docker</b> <i>user namespace</i>s or Linux LXC <i>user namespace</i>s, refer to the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">Linux LXC and Docker User Namespaces Resources</a> wiki page.  
-
-____  
-[Debian9-Docker18-CE&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Home](https://github.com/ewsdocker/ewsdocker.github.io/wiki)  
 
