@@ -80,7 +80,7 @@ If the value is 0 (zero), execute the following 2 lines to enable the _unprivile
 
 **3. Create docker remap user**:
 
-Edit the file /etc/docker/daemon.json** and add the following:  
+Edit the file **/etc/docker/daemon.json** and add the following:  
 
     {  
         “userns-remap”: “default”  
