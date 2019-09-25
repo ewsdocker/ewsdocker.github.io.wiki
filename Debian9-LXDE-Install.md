@@ -181,10 +181,17 @@ Reboot and check the firewall status:
 
 <b><u><h2>NOTE</h2></u></b>X-11 Server <i>MUST</i> be installed first.
 
-Install the <b>Lightweight X-11 Desktop Environment</b>, <b>LXDE</b> (installs <i>openbox</i> and <i>lightdm</i>)
+<ol>
+  <li>Install the <b>Lightweight X-11 Desktop Environment</b>, <b>LXDE</b> (installs <i>openbox</i> and <i>lightdm</i>)  
 
-    apt-get install lxde
-    reboot
+      apt-get install lxde  
+      reboot  
+
+  </li>  
+  <li>  
+    At the <b>LightDM</b> login manager, change the Desktop type from <i><b>Default xsession</b></i> to <i><b>LXDE</b></i>  
+  </li>  
+</ol>  
 
 <b><u><h2>Install VirtualBox Client</h2></u></b> (VirtualBox Guests only).
 
