@@ -94,7 +94,7 @@ This step will create the default user, **dockremap**.
 
 **5. Edit the file /etc/docker/daemon.json**
 
-Modify the userns-remap entry:  
+Modify the _userns-remap_ entry:  
 
     {  
         “userns-remap”: “user-name”  
