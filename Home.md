@@ -4,28 +4,23 @@ The following documents are available:
 
 - [LXDE Desktop](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-LXDE-Install)  
 
+- [Docker-CE 19](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-CE)  
+- [Docker-CE 19 User-Namespaces](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-UserNs)  
+
 ____  
 
 <b><u>Debian 9 Installation</u></b>  
 
 - [LXDE Desktop](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-LXDE-Install)  
 
-____  
+- [Docker-CE 19](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-CE)  
+- [Docker-CE 19 User-Namespaces](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-UserNs)  
 
-<b><u>Docker-CE 19</u></b>  
+- [Docker-CE 18](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)  
+- [Docker-CE 18 User-Namespaces](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
 
-- [Installing on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-CE)  
-- [Enable User-Namespaces on Debian 9.11](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-UserNs)  
-
-<b><u>Docker-CE 18</u></b>  
-
-- [Installing on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)  
-- [Enable User-Namespaces on Debian 9.4](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
-
-<b><u>Docker-CE 17</u></b>  
-
-- [Installing on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)  
-- [Enable User-Namespaces on Debian 9.4](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs)  
+- [Docker-CE 17](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)  
+- [Docker-CE 17 User-Namespaces](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs)  
 
 ____  
 
