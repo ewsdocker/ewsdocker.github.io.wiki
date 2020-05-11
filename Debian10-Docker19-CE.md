@@ -32,7 +32,7 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 
 **4. Create the docker group** (this step might not be necessary on newer releases of Docker-CE):  
 
-    groupadd docker  
+    groupadd --gid=1001 docker  
 
 **5. Add users to the docker group:**  
 
