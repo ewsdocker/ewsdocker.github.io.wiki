@@ -4,8 +4,8 @@ The following documents are available:
 
 - [LXDE Desktop](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-LXDE-Install)  
 
-- [Docker-CE 19](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-CE)  
-- [Docker-CE 19 User-Namespaces](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-UserNs)  
+- [Docker-CE 19](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-Docker19-CE)  
+- [Docker-CE 19 User-Namespaces](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-Docker19-UserNs)  
 
 ____  
 
