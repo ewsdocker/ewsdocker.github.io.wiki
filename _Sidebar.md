@@ -5,13 +5,9 @@ ____
 
 - [LXDE Desktop](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-LXDE-Install)  
 
-&nbsp;&nbsp;&nbsp;<b><u>Install Docker-CE</u></b>  
+- [Docker-CE 19](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-Docker19-CE)  
 
-- [Docker-CE 19 on Debian 10](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-Docker19-CE)  
-
-&nbsp;&nbsp;&nbsp;<b><u>Enable Docker user namespaces</u></b>  
-
-- [Docker-CE 19 UserNs on Debian 10](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-Docker19-UserNs)  
+- [Docker-CE 19 UserNs](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-Docker19-UserNs)  
 
 ____  
 
