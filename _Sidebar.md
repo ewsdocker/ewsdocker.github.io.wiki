@@ -6,7 +6,6 @@ ____
 - [LXDE Desktop](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-LXDE-Install)  
 
 - [Docker-CE 19](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-Docker19-CE)  
-
 - [Docker-CE 19 UserNs](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian10-Docker19-UserNs)  
 
 ____  
@@ -15,16 +14,13 @@ ____
 
 - [LXDE Desktop](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-LXDE-Install)  
 
-&nbsp;&nbsp;&nbsp;<b><u>Install Docker-CE</u></b>  
-
 - [Docker-CE 19 on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-CE)  
-- [Docker-CE 18](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)  
-- [Docker-CE 17](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)  
-
-&nbsp;&nbsp;&nbsp;<b><u>Enable Docker user namespaces</u></b>  
-
 - [Docker-CE 19 on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-UserNs)  
+
+- [Docker-CE 18](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)  
 - [Docker-CE 18](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
+
+- [Docker-CE 17](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)  
 - [Docker-CE 17](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs)  
 
 ____  
