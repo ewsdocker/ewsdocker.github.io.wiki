@@ -66,7 +66,7 @@ Install utilities
 
     apt install apt-transport-https apt apt-utils nano sudo net-tools firewalld curl wget network-manager resolvconf gdebi ssh openssh-server  
 
-Eject the cd/dvd installation disk and reboot  
+Reboot to install the new software.  
 
 <b><u><h2>Create sudo users</h2></u></b>  
 
