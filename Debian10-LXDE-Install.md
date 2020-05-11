@@ -45,13 +45,6 @@ Eject the installation cd/dvd and reboot
 
 <b><u><h2>Install additional utilities</h2></u></b>  
 
-
-Re-insert the original installation cd/dvd  
-
-Update the apt cache  
-
-    apt update  
-
 Edit the file <b>/etc/apt/sources.list</b>. Comment out the cd repository, as follows:  
 
     #deb cdrom:  
