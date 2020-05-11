@@ -51,7 +51,7 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
       The <b>url</b> for the newest package at the time of this writing (August 24, 2019) is  
     </li>  
 
-    docker-ce_19.03.2_3-0_debian-stretch_amd64.deb  
+    docker-ce_19.03.8~3-0~debian-buster_amd64.deb  
   </li>
 </ul>
 
@@ -59,12 +59,12 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 Using the <b>url</b> above, the following commands will download and install the selected <b>docker-ce</b> package:  
 </ul>  
 
-    wget https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/containerd.io_1.2.6-3_amd64.deb
-    wget https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce-cli_19.03.2_3-0_debian-stretch_amd64.deb
-    wget https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_19.03.2_3-0_debian-stretch_amd64.deb
-    gdebi dcontainerd.io_1.2.6-3_amd64.deb
-    gdebi docker-ce-cli_19.03.2_3-0_debian-stretch_amd64.deb
-    gdebi docker-ce_19.03.2_3-0_debian-stretch_amd64.deb
+    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/containerd.io_1.2.13-1_amd64.deb
+    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce-cli_19.03.8~3-0~debian-buster_amd64.deb
+    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce_19.03.8~3-0~debian-buster_amd64.deb
+    gdebi containerd.io_1.2.13-1_amd64.deb
+    gdebi docker-ce-cli_19.03.8~3-0~debian-buster_amd64.deb
+    gdebi docker-ce_19.03.8~3-0~debian-buster_amd64.deb
 
     
 **7. Check proper installation:**  
