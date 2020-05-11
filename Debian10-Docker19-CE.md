@@ -91,7 +91,7 @@ If it is not running, repeat steps **8** and **9** at least once - sometimes, th
 **10. Cleanup**  
 
 
-    rm *.deb  
+    rm -f *.deb  
     docker rmi hello-world  
 
 ______  
