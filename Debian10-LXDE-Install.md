@@ -79,10 +79,6 @@ Edit the <b><i>/etc/NetworkManager/NetworkManager.conf</i></b> file and change t
     [ifupdown]
     managed=true
 
-Restart the <b>NetworkManager</b>
-
-    systemctl restart NetworkManager
-
 <b><u><h2>Setup network adapters</h2></u></b>
 
 Edit the file <b><i>/etc/network/interfaces</i></b>, modify the **enp0s3** interface definition, and configure additional interfaces, as follows:
@@ -114,15 +110,6 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the **enp0s3** inter
          network 192.168.2.0  
          netmask 255.255.255.0    
 
-
-Setup <b>hostname</b> file to set a fully-qualified-name (fqn) for the host.  The Debian server will parse out the domain automatically  
-
-    hostname deb10.internet.lan  
-
-Restart the <b>NetworkManager</b>  
-
-    systemctl restart NetworkManager  
-
 <b><u><h2>Edit the local /etc/hosts file</h2></u></b>  
 
     127.0.0.1		localhost  
@@ -130,6 +117,12 @@ Restart the <b>NetworkManager</b>
     192.168.0.140		deb10.internet.lan	deb10  
     192.168.1.140		deb10.intnet.lan  
     192.168.2.140		deb10.hostnet.lan  
+
+Setup <b>hostname</b> file to set a fully-qualified-name (fqn) for the host.  The Debian server will parse out the domain automatically  
+
+    hostname deb10.internet.lan  
+
+Reboot to install the changes.  
 
 <b><u>Update / Upgrade the Linux Kernel.</u></b>  
 
