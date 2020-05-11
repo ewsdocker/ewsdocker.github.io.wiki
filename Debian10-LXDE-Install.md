@@ -1,5 +1,4 @@
-Debian10 LXDE Installation
-## Debian 9 + LXDE Desktop  
+## Debian 10 + LXDE Desktop  
 
 Refer to the resources listed at the end of this document for a list of additional resources and articles.  
 
@@ -11,15 +10,15 @@ The system will be configured as a network bridge and server.  The bridge will  
 
 <hr>  
 
-<b><u><h2>Install Debian 9.11 DVD</h2></u></b>  
+<b><u><h2>Install Debian 10.0.3 DVD</h2></u></b>  
 
 <b><u>Log-in as root</u></b>
 
 Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
 
-<b><u>Download and Install Debian 9.11 Minimal Spin.</u></b>  
+<b><u>Download and Install Debian 10.0.3 Minimal Spin.</u></b>  
 
-Download the latest **Debian 9.11** DVD. Goto the Debian release repository at  
+Download the latest **Debian 10.0.3** DVD. Goto the Debian release repository at  
 
     http://www.debian.org/releases/stable/debian-installer/  
 
@@ -27,7 +26,7 @@ and select an appropriate image for the download.  The <i>amd64-DVD-1</i> iso im
 
 <b>For example</b>:  
 
-    http://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-9.11.0-amd64-DVD-1.iso
+    http://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-10.0.3-amd64-DVD-1.iso
 
 
 <i>ONLY</i> the first iso image in the 3-image DVD group is required if the Internet is available during installation.  
@@ -59,11 +58,11 @@ Edit the file <b>/etc/apt/sources.list</b>. Comment out the cd repository, as fo
 
 Modify the following line in /etc/apt/sources.list  
 
-    deb http://ftp.us.debian.org/debian/ stretch main   
+    deb http://ftp.us.debian.org/debian/ buster main   
 
 and replace it with  
 
-    deb http://ftp.us.debian.org/debian/ stretch main contrib non-free  
+    deb http://ftp.us.debian.org/debian/ buster main contrib non-free  
 
 Update the apt cache  
 
@@ -102,7 +101,7 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the **enp0s3** inter
     
     auto enp0s3  
     iface enp0s3 inet static  
-         address 192.168.0.254  
+         address 192.168.0.140  
          network 192.168.0.0  
          netmask 255.255.255.0  
          gateway 192.168.0.1  
@@ -112,20 +111,20 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the **enp0s3** inter
     
     auto enp0s8  
     iface enp0s8 inet static  
-         address 192.168.1.254  
+         address 192.168.1.140  
          network 192.168.1.0  
          netmask 255.255.255.0  
     
     auto enp0s9  
     iface enp0s9 inet static  
-         address 192.168.2.254  
+         address 192.168.2.140  
          network 192.168.2.0  
          netmask 255.255.255.0    
 
 
 Setup <b>hostname</b> file to set a fully-qualified-name (fqn) for the host.  The Debian server will parse out the domain automatically  
 
-    hostname debserver.internet.lan  
+    hostname deb10.internet.lan  
 
 Restart the <b>NetworkManager</b>  
 
@@ -135,9 +134,9 @@ Restart the <b>NetworkManager</b>
 
     127.0.0.1		localhost  
     
-    192.168.0.254		debserver.internet.lan	debserver  
-    192.168.1.254		debserver.intnet.lan  
-    192.168.2.254		debserver.hostnet.lan  
+    192.168.0.140		deb10.internet.lan	deb10  
+    192.168.1.140		deb10.intnet.lan  
+    192.168.2.140		deb10.hostnet.lan  
 
 <b><u>Update / Upgrade the Linux Kernel.</u></b>  
 
@@ -248,7 +247,7 @@ Reboot.
   <caption><h2><u>Resources</u></h2></caption>  
   <tr>  
     <th colspan=3>  
-      <br><u>Debian 9 Installation</u><br>  
+      <br><u>Debian 10 Installation</u><br>  
     </th>  
   </tr>  
 
