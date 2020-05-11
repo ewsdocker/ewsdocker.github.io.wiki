@@ -14,14 +14,14 @@ ____
 
 - [LXDE Desktop](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-LXDE-Install)  
 
-- [Docker-CE 19 on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-CE)  
-- [Docker-CE 19 on Debian 9](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-UserNs)  
-
+- [Docker-CE 19](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-CE)  
+- [Docker-CE 19 UserNs](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker19-UserNs)  
+  
 - [Docker-CE 18](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-CE)  
-- [Docker-CE 18](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
-
+- [Docker-CE 18 UserNs](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker18-UserNs)  
+  
 - [Docker-CE 17](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-CE)  
-- [Docker-CE 17](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs)  
+- [Docker-CE 17 UserNs](https://github.com/ewsdocker/ewsdocker.github.io/wiki/Debian9-Docker17-UserNs)  
 
 ____  
 
