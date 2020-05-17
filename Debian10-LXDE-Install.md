@@ -154,7 +154,6 @@ Open some ports.
 
 <b><u><h2>Install X-11 Server</h2></u></b> (optional).
 
-    apt update  
     apt install xorg chameleon-cursor-theme comixcursors-lefthanded comixcursors-lefthanded-opaque comixcursors-righthanded comixcursors-righthanded-opaque  
     reboot  
 
