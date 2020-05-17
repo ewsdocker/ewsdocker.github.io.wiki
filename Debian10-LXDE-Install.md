@@ -66,11 +66,11 @@ Install utilities
 
     apt install apt-transport-https apt apt-utils nano sudo net-tools firewalld curl wget network-manager resolvconf gdebi ssh openssh-server  
 
-Reboot to install the new software.  
-
 <b><u><h2>Create sudo users</h2></u></b>  
 
     usermod -aG sudo <username>  
+
+<b>Reboot</b> to install the new software.  
 
 <b><u><h2>Setup NetworkManager</h2></b></u>  
 
