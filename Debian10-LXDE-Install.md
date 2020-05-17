@@ -122,12 +122,7 @@ Setup <b>hostname</b> file to set a fully-qualified-name (fqn) for the host.  Th
 
     hostname deb10.internet.lan  
 
-Reboot to install the changes.  
-
-<b><u>Update / Upgrade the Linux Kernel.</u></b>  
-
-    apt update  
-    apt upgrade  
+<b>Reboot</b> to install the changes.  
 
 <b><u><h2>Setup FirewallD.</h2></u></b>  
 
