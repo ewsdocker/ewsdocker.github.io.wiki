@@ -138,7 +138,7 @@ Open some ports.
     firewall-cmd --zone=public --permanent --add-port=8000/tcp  
     firewall-cmd --reload  
 
-Reboot and check the firewall status:  
+<b>Reboot</b> and check the firewall status:  
 
     #sudo firewall-cmd --zone=public --list-all  
     
