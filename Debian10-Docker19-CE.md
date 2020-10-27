@@ -18,7 +18,7 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
   
     systemctl status firewalld
     
-  If the firewall is not running, enable and start _firewalld_
+  If the firewall is not running, enable and start  _firewalld_
        
     systemctl enable firewalld.service
     systemctl start firewalld.service  
@@ -48,10 +48,11 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
   <li>
     Install the latest stable version with the link copied from the above step:  
     <li>  
-      The <b>url</b> for the newest package at the time of this writing (August 24, 2019) is  
+      The <b>url</b> for the newest package at the time of this writing (October 25, 2020) is  
     </li>  
 
-    docker-ce_19.03.8~3-0~debian-buster_amd64.deb  
+    docker-ce_19.03.13~3-0~debian-buster_amd64.deb  
+
   </li>
 </ul>
 
@@ -59,12 +60,12 @@ Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.
 Using the <b>url</b> above, the following commands will download and install the selected <b>docker-ce</b> package:  
 </ul>  
 
-    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/containerd.io_1.2.13-1_amd64.deb
-    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce-cli_19.03.8~3-0~debian-buster_amd64.deb
-    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce_19.03.8~3-0~debian-buster_amd64.deb
-    gdebi containerd.io_1.2.13-1_amd64.deb
-    gdebi docker-ce-cli_19.03.8~3-0~debian-buster_amd64.deb
-    gdebi docker-ce_19.03.8~3-0~debian-buster_amd64.deb
+    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/containerd.io_1.3.7-1_amd64.deb
+    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce-cli_19.03.13~3-0~debian-buster_amd64.deb
+    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce-cli_19.03.13~3-0~debian-buster_amd64.deb
+    gdebi containerd.io_1.3.7-1_amd64.deb
+    gdebi docker-ce-cli_19.03.13~3-0~debian-buster_amd64.deb
+    gdebi docker-ce_19.03.13~3-0~debian-buster_amd64.deb
 
     
 **7. Check proper installation:**  

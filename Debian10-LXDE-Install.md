@@ -10,15 +10,21 @@ The system will be configured as a network bridge and server.  The bridge will  
 
 <hr>  
 
-<b><u><h2>Install Debian 10.0.3 DVD</h2></u></b>  
+<p>
+<b><u><h2>Install Debian 10.0.6 DVD</h2></u></b> - October 25, 2020. 
+</p>
 
+<p>
 <b><u>Log-in as root</u></b>
+</p>
 
-Or **su**, or **sudo -s**, or use **sudo** before restricted commands.  
+<p>
+Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.  
+</p>
 
-<b><u>Download and Install Debian 10.0.3 Minimal Spin.</u></b>  
+<b><u>Download and Install Debian 10.0.6 Minimal Spin.</u></b>  
 
-Download the latest **Debian 10.0.3** DVD. Goto the Debian release repository at  
+Download the latest <b>Debian 10.0.6</b> DVD. Goto the Debian release repository at  
 
     http://www.debian.org/releases/stable/debian-installer/  
 
@@ -26,7 +32,7 @@ and select an appropriate image for the download.  The <i>amd64-DVD-1</i> iso im
 
 <b>For example</b>:  
 
-    http://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-10.0.3-amd64-DVD-1.iso
+    https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-10.6.0-amd64-DVD-1.iso
 
 
 <i>ONLY</i> the first iso image in the 3-image DVD group is required if the Internet is available during installation.  
@@ -81,7 +87,7 @@ Edit the <b><i>/etc/NetworkManager/NetworkManager.conf</i></b> file and change t
 
 <b><u><h2>Setup network adapters</h2></u></b>
 
-Edit the file <b><i>/etc/network/interfaces</i></b>, modify the **enp0s3** interface definition, and configure additional interfaces, as follows:
+Edit the file <b><i>/etc/network/interfaces</i></b>, modify the <b>enp0s3<b> interface definition, and configure additional interfaces, as follows:
 
     source /etc/network/interfaces.d/*  
     
@@ -112,15 +118,16 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the **enp0s3** inter
 
 <b><u><h2>Edit the local /etc/hosts file</h2></u></b>  
 
-    127.0.0.1		localhost  
+    127.0.0.1	         localhost.internet.lan
+    127.0.1.1                ldc-dev-deb.internet.lan  
     
-    192.168.0.140		deb10.internet.lan	deb10  
-    192.168.1.140		deb10.intnet.lan  
-    192.168.2.140		deb10.hostnet.lan  
+    192.168.0.148		ldc-dev-deb.internet.lan	ldc-dev-deb  
+    192.168.1.148		ldc-dev-deb.intnet.lan  
+    192.168.2.148		ldc-dev-deb.hostnet.lan  
 
 Setup <b>hostname</b> file to set a fully-qualified-name (fqn) for the host.  The Debian server will parse out the domain automatically  
 
-    hostname deb10.internet.lan  
+    hostname ldc-dev-deb.internet.lan  
 
 <b>Reboot</b> to install the changes.  
 
