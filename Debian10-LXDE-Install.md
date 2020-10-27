@@ -87,7 +87,7 @@ Edit the <b><i>/etc/NetworkManager/NetworkManager.conf</i></b> file and change t
 
 <b><u><h2>Setup network adapters</h2></u></b>
 
-Edit the file <b><i>/etc/network/interfaces</i></b>, modify the <b>enp0s3<b> interface definition, and configure additional interfaces, as follows:
+Edit the file <b><i>/etc/network/interfaces</i></b>, modify the <b>enp0s3</b> interface definition, and configure additional interfaces, as follows:
 
     source /etc/network/interfaces.d/*  
     
@@ -96,7 +96,7 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the <b>enp0s3<b> int
     
     auto enp0s3  
     iface enp0s3 inet static  
-         address 192.168.0.140  
+         address 192.168.0.148  
          network 192.168.0.0  
          netmask 255.255.255.0  
          gateway 192.168.0.1  
@@ -106,13 +106,13 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the <b>enp0s3<b> int
     
     auto enp0s8  
     iface enp0s8 inet static  
-         address 192.168.1.140  
+         address 192.168.1.148  
          network 192.168.1.0  
          netmask 255.255.255.0  
     
     auto enp0s9  
     iface enp0s9 inet static  
-         address 192.168.2.140  
+         address 192.168.2.148  
          network 192.168.2.0  
          netmask 255.255.255.0    
 
@@ -133,7 +133,42 @@ Setup <b>hostname</b> file to set a fully-qualified-name (fqn) for the host.  Th
 
 <b><u><h2>Setup FirewallD.</h2></u></b>  
 
-Enable <i>firewalld</i>  
+ <dl>
+ <dt><b>Note:</b></dt> 
+  <dd>
+   <p>
+   The current release of <i>iptables 1.8.2-4</i>, in the <i>buster main</i> 
+   repository has a logic flaw (a.k.a. bug) that can keep <i>firewalld</i> 
+   from running properly. 
+   This bug has been fixed beginning with <i>iptables 1.8.3</i>.
+   </p>
+
+   <p>
+   The following steps are recommended as a work-around until the <i>buster main</i> 
+   repository version of <i>iptables</i> is <i>1.8.3</i> or newer.
+   </p>
+   
+   <ol>
+   <li>Add the following line to the end of the <i>apt/sources.list</i> file:
+
+    echo "deb http://deb.debian.org/debian buster-backports main contrib non-free" >> /etc/apt/sources.list  
+
+   </li>
+   <li>Reload the apt repositories:
+
+    apt-get -y update  
+
+   </li>
+   <li>Install the newer version of <i>iptables</i> (version 1.8.5 on 2020-10-26)
+   
+    apt-get -t buster-backports install -y iptables
+
+   </li>
+   </ol>
+  </dd>
+</dl>
+
+<b>Enable <i>firewalld</i></b>  
 
     systemctl enable firewalld.service  
     systemctl start firewalld.service  
