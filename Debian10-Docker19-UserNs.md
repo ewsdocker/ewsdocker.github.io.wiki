@@ -61,7 +61,9 @@ This step will create the default user, **dockremap**.
 Modify the _userns-remap_ entry:  
 
 {
-	"userns-remap": "jay"
+	"userns-remap": "jay",
+	"max-concurrent-downloads": 1,
+	"max-concurrent-uploads": 1
 }
 
 where "user-name" is a user (e.g. - _you_) in the _/etc/passwd_ file.
