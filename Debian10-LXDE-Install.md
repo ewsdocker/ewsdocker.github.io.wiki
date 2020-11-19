@@ -1,7 +1,7 @@
 <h2><b><u>Debian 10 + LXDE Desktop</u></b></h2>  
 
 <ul>
- <b>November 9, 2020.</b> 
+ <b>November 18, 2020.</b> 
 </ul>
 
 <hr />
@@ -352,7 +352,7 @@ The Debian server will parse out the domain automatically
   <p>
   Install the <i>nftables</i> package.
   
-    apt install nftables
+    apt-get install nftables
 
   </p>
 
