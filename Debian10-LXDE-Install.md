@@ -256,7 +256,7 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the <b>enp0s3</b> in
          network 192.168.0.0  
          netmask 255.255.252.0  
          gateway 192.168.0.1  
-              dns-nameserver 8.8.8.8  
+              dns-nameserver 192.168.0.1  
               dns-nameserver 8.8.4.4  
               dns-search internet.lan  
     
@@ -286,12 +286,25 @@ Do not remove the ipV6 settings - firewalld will not work properly if they are r
 
 </p>
 
+<b><u>Add the nameserver addresses into <i>/etc/resolvconf/resolv.conf.d/base</i></u></b>.
+<ul>
+ <p>
+
+    nameserver 192.168.0.1
+    nameserver 8.8.4.4
+    search internet.lan
+
+ </p>
+</ul>
+
 <b><u>Enable the <i>resolved</i> DNS Resolver daemon</u></b>.
-<p>
+<ul>
+ <p>
 
     systemctl enable systemd-resolved.service  
 
 </p>
+</ul>
 
 <b>Reboot</b> to install the changes.  
 <p />
