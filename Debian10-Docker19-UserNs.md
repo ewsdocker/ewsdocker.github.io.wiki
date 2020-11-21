@@ -1,147 +1,237 @@
-### Enable Docker v.19 User-Namespaces on Debian 10.0.3  
+<b><u>Enable Docker v.19 User-Namespaces on Debian 10.6.0</u></b>.
+ - November 20, 2020.
+<hr />
 
-For a detailed discussion of how **Linux and Docker User-Namespaces** works, refer to the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">Linux LXC and Docker User Namespaces Resources</a> wiki page.  
+For a detailed discussion of how <i>Linux and Docker User-Namespaces</i> works, 
+refer to the 
+<a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">
+   Linux LXC and Docker User Namespaces Resources</a> 
+wiki page.  
 
-<hr>  
-
-#### Enable Docker User-Namespaces  
+<hr />  
 
 <table border=0>
   <tr>
     <th colspan="3">NOTICE</th>
   </tr>  
   <tr>
-    <td>&nbsp;&nbsp;</td>
-    <td>After following this procedure, previously downloaded images and/or created containers will
-        <center><b>NO LONGER</b></center>
-        be available with docker images or docker ps -a.</b>  
-        They may be restored by changing the name of 
-        <center><b>/etc/docker/daemon.json</b></center>
-        and then rebooting, at the cost of subordinate namespaces no longer being available.
-    </td>
-    <td>&nbsp;&nbsp;</td>
+   <td>&nbsp;&nbsp;</td>
+   <td>
+   <p>
+   After following this procedure, previously downloaded <i>docker images</i> 
+   and/or created containers wil <b>NO LONGER</b> be available with 
+   <i>docker images</i> or <i>docker ps -a</i>.
+   </p>
+   <p>
+   They may be restored by changing the name of 
+   <b>/etc/docker/daemon.json</b> and then rebooting, 
+   at the cost of subordinate namespaces no longer being available.
+   </p>
+   </td>
+   <td>&nbsp;&nbsp;</td>
   </tr>
 </table>
 
-**Perform the following steps**:
+<hr />
 
-**1. Login as root**  
+<b><u>Enable Docker User-Namespaces</u></b>
+<ul>
 
-<ul>  
-Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.  
-</ul>  
+ <u><b>Login as root</b></u>
+ <ul>  
+  
+  Or <b>su</b>, or <b>sudo -s</b>, or use <b>sudo</b> before restricted commands.  
 
-**2. Enable user-namespaces**  
+ </ul>
 
-**Debian 10** ships with _user-namespaces_ included in the kernel, but it is not enabled by default on older distributions.  The following line will show the current status:
+<b><u>Enable user-namespaces</b></u>
+ <ul>  
+
+ <p>
+ <b>Debian 10</b> ships with <i>user-namespaces</i> included in the kernel, 
+ but it is not enabled by default on older distributions.  
+ The following line will show the current status:
 
     sysctl kernel.unprivileged_userns_clone  
 
-If the value is 0 (zero), execute the following 2 lines to enable the _unprivileged user-namespaces_ and reload /proc:  
+  If the value is 0 (zero), execute the following 2 lines to enable 
+  the <i>unprivileged user-namespaces</i> and reload <i>/proc</i>:  
 
     sysctl -w kernel.unprivileged_userns_clone=1
     service procps restart  
 
-**3. Create docker remap user**:
+  </p>
+ </ul>
 
-Edit the file **/etc/docker/daemon.json** and add the following:  
+<b><u>Create docker remap user</b></u>
+ <ul>  
+
+ <p>
+  Edit the file <b>/etc/docker/daemon.json</b> and add the following:  
 
     {  
-        “userns-remap”: “default”  
+            “userns-remap”: “default”  
     }  
 
-Note: Use a comma (,) to separate entries in daemon.json.
+   Note: Use a comma (,) to separate entries in daemon.json.
+  </p>
+ </ul>
 
-**4. Reboot and sign in as root (sudo -s).**
+<b><u>Reboot and sign in as root (sudo -s)</b></u>.
+ <ul>  
 
-This step will create the default user, **dockremap**.  
+ <p>
+ This step will create the default user, <b>dockremap</b>.  
+ </p>
+ </ul>
 
-**5. Edit the file /etc/docker/daemon.json**
+<b><u>Edit the file /etc/docker/daemon.json</b></u>
+ <ul>  
 
-Modify the _userns-remap_ entry:  
+ <p>
+  Modify the <i>userns-remap</i> entry:  
 
-{
-	"userns-remap": "jay",
-	"max-concurrent-downloads": 1,
-	"max-concurrent-uploads": 1
-}
+    {
+            "userns-remap": "jay",
+            "max-concurrent-downloads": 1,
+            "max-concurrent-uploads": 1
+    }
 
-where "user-name" is a user (e.g. - _you_) in the _/etc/passwd_ file.
+  where "user-name" is a user (e.g. - <i>you</i>) in the <i>/etc/passwd</i> file.
+ </p>
+ </ul>
+ 
+ <b><u>Configure subordinate user identifiers</b></u>
+ <ul>  
 
-**6. Configure subordinate user identifiers**  
+ <p>
 
-Edit the file **/etc/subuid** and add user id's to be mapped, as shown below, if they don't already exist.  
-
-The format of the **/etc/subuid** file is  
+  Edit the file <b>/etc/subuid</b> and add user id's to be mapped, 
+  as shown below, if they don't already exist.  
+ </p>
+ <p>
+ The format of the <b>/etc/subuid</b> file is  
 
     user-name:user-id:count  
 
-For example,  
+ </p>
+ <p>
+  For example,  
 
     jay:1000:1  
     jay:100000:65536
     dockremap:165536:65536
+  </p>
+  
+  <p>
+   The first line maps the <b>root</b> user in the <i>docker container</i> 
+   to user id <b>1000</b> in the <i>docker host</i> (refer to 
+   <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">
+      Use Linux user namespaces to fix permissions in docker volumes</a> 
+   for an explanation).
+  </p>
+  </ul>
 
-The first line maps the **root** user in the _docker container_ to user id **1000** in the _docker host_ (refer to <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a> for an explanation).
+  <p>
+   <b><u>Configure subordinate group identifiers</u></b>
+   <ul>
+   
+   <p>
+   Edit the file <b>/etc/subgid</b> and add user group id's to be mapped, as shown below, if they don't already exist.  
+   </p>
 
-**7. Configure subordinate group identifiers**  
-
-Edit the file **/etc/subgid** and add user group id's to be mapped, as shown below, if they don't already exist.  
-
-The format of the **/etc/subgid** file is  
+   <p>
+   The format of the <b>/etc/subgid</b> file is  
 
     user-name:group-id:count  
-
-For example,  
+   </p>
+   <p>
+   For example,  
 
     jay:1001:65536  
     jay:100000:65536  
 
-where <i>1001</i> is the <i>group-id of the <b>docker</b> group</i>, instead of the <b>user-group</b> id (refer to <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">Use Linux user namespaces to fix permissions in docker volumes</a> for an explanation).
+   where <i>1001</i> is the <i>group-id of the <b>docker</b> group</i>, 
+   instead of the <b>user-group</b> id (refer to 
+   <a href="https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/">
+      Use Linux user namespaces to fix permissions in docker volumes</a> 
+   for an explanation).
+  </p>
+  </ul>
 
-**8. Reboot**  
+ <b><u>Reboot</b></u>
 
-<hr>  
+ </ul>
+</ul>
 
-#### Test user-remapping
+<hr />
 
+<b><u>Test user-remapping</u></b>
+<ul>
 
-**1. Download and start a simple command-shell container**
+ <b><u>Download and start a simple command-shell container</u></b>
+ <ul>
 
     docker run -it --name=shell --rm -v /tmp:/testdir alpine:latest /bin/sh  
 
-**2. At the # prompt, create a file** 
+  </ul>
+
+ <b><u>At the # prompt, create a file</u></b>
+ <ul>
 
     touch /testdir/testfile  
 
-**4. Check ownership of the file**  
+ </ul>
+
+<b><u>Check ownership of the file</u></b>
+ <ul>
 
     ls -l /testdir/testfile  
     ls -ln /testdir/testfile  
 
-The first output should show ownership by **root:root**, and the second output should show ownership by **0:0**.  
+  The first output should show ownership by <b>root:root</b>, 
+  and the second output should show ownership by <b>0:0</b>.  
 
-**5. Exit the docker container (exit)**  
+ </ul>
 
-Check the file ownership of the newly created **/tmp/testfile**  
+<b><u>Exit the docker container (exit)</u></b>
+ <ul>
+
+  <p>
+  Check the file ownership of the newly created <b>/tmp/testfile</b>
 
     ls -l /tmp/testfile  
     ls -ln /tmp/testfile  
 
-the first output should show ownership by **user-name:docker-group**, and the second output should show ownership by **user-id:docker-group-id**.  
+  the first output should show ownership by <b>user-name:docker-group</b>, 
+  and the second output should show ownership by <b>user-id:docker-group-id</b>.
+  <br>
+   For the examples above, the output should show owned by <b>jay:docker</b>
+   and <b>1000:1001</b>.
+  </p>
 
-For the examples above, the output should show owned by **jay:docker** and **1000:1001**.  
+</ul>
 
-____  
+<hr />
 
-**Disable user-namespace remapping for a container**
+<b><u>Disable user-namespace remapping for a container</u></b>
+<ul>
 
-To disable the Docker user namespace remapping on a container basis, add the following flag to the **docker create**, **docker run** and/or **docker exec** commands:
+ <p>
+ To disable the Docker user namespace remapping on a container basis, 
+ add the following flag to the <i>docker create</i>, <i>docker run</i> 
+ and/or <i>docker exec</i> commands:
 
     --userns=host  
 
+ </p>
+ </ul>
 
-____  
+<hr />
 
-For additional information about <b>Docker</b> <i>user namespace</i>s or Linux LXC <i>user namespace</i>s, refer to the <a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">Linux LXC and Docker User Namespaces Resources</a> wiki page.  
+For additional information about <b>Docker</b> <i>user namespace</i>s or 
+Linux LXC <i>user namespace</i>s, refer to the 
+<a href="https://github.com/ewsdocker/ewsdocker.github.io/wiki/UserNs-Resources">
+   Linux LXC and Docker User Namespaces Resources</a> 
+wiki page.  
 

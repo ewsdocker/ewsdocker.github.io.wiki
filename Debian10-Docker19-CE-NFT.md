@@ -1,4 +1,4 @@
-<b><u>Installing Docker-CE on Debian 10.6.0 (+) and nsftables firewall</u></b>  
+<b><u>Installing Docker-CE on Debian 10.6.0 (+) and nftables firewall</u></b>  
 
 <p>
 <b><u>Setup</u></b>
@@ -76,7 +76,7 @@
 
     wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/containerd.io_1.3.7-1_amd64.deb
     wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce-cli_19.03.13~3-0~debian-buster_amd64.deb
-    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce-cli_19.03.13~3-0~debian-buster_amd64.deb
+    wget https://download.docker.com/linux/debian/dists/buster/pool/stable/amd64/docker-ce_19.03.13~3-0~debian-buster_amd64.deb
     gdebi containerd.io_1.3.7-1_amd64.deb
     gdebi docker-ce-cli_19.03.13~3-0~debian-buster_amd64.deb
     gdebi docker-ce_19.03.13~3-0~debian-buster_amd64.deb

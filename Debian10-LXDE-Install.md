@@ -1,7 +1,7 @@
 <h2><b><u>Debian 10 + LXDE Desktop</u></b></h2>  
 
 <ul>
- <b>November 18, 2020.</b> 
+ <b>November 19, 2020.</b> 
 </ul>
 
 <hr />
@@ -277,13 +277,24 @@ and modify the following ipV4 settings:
 
 Do not remove the ipV6 settings - firewalld will not work properly if they are removed (a bug in iptables 1.8.2-4).
 
-Edit the <b>/etc/hostname</b> file to set a fully-qualified-name (fqn) for the host.  
-The Debian server will parse out the domain automatically  
+<b><u>Edit the <i>/etc/hostname</i> file</u></b>
+<p>
+ Set a fully-qualified-name (fqn) for the host.  
+ The Debian server will parse out the domain automatically  
 
     deb-10-6-ws.internet.lan  
 
+</p>
+
+<b><u>Enable the <i>resolved</i> DNS Resolver daemon</u></b>.
+<p>
+
+    systemctl enable systemd-resolved.service  
+
+</p>
+
 <b>Reboot</b> to install the changes.  
-<br />
+<p />
 
 <hr />
 
@@ -350,9 +361,18 @@ The Debian server will parse out the domain automatically
  <ul>
  
   <p>
+  Stop and remove the <i>firewalld</i> package.
+
+    systemctl stop firewalld.service
+    systemctl disable firewalld.service
+    apt-get remove -y firewalld
+
+  </p>
+
+  <p>
   Install the <i>nftables</i> package.
   
-    apt-get install nftables
+    apt-get install -y nftables
 
   </p>
 
@@ -383,7 +403,7 @@ The Debian server will parse out the domain automatically
             iif lo accept
             # accept traffic originated from us
             ct state established,related accept
-            tcp dport { http, https, ssh, 8000 } accept
+            tcp dport { http, https, ssh, 53, 43, 8000 } accept
          }
         chain FORWARD {
             type filter hook forward priority 0; policy drop;
@@ -500,6 +520,23 @@ Open some ports.
     forward-ports:  
     icmp-blocks:  
     rich rules:  
+
+<hr />
+
+<b><u>Install Docker-CE</u></b> (optional).
+<ul>
+
+ <p>
+   If installing Docker-CE, follow the instructions in the steps outlined in 
+   <ul>
+    <a href="./Debian10-Docker19-CE-NFT.md">
+       Installing Docker-CE on Debian 10.6.0 (+) and nftables firewall</a>
+   </ul>
+ <br />
+ before proceeding to the next step.
+ </p>
+ 
+</ul>
 
 <hr />
 
@@ -658,6 +695,19 @@ Reboot.
     <td><a href="https://linoxide.com/firewall/configure-nftables-serve-internet/"><b>How to Configure nftables Successor of iptables</b></a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
     <td><a href="https://linoxide.com">LinOxide</a></td>  
+  </tr>  
+
+  <tr>  
+    <th colspan=3>  
+      <br><u>Fixes and Maintenance</u><br>  
+    </th>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://www.tecmint.com/resolve-temporary-failure-in-name-resolution/">
+    <b>How to Resolve “Temporary failure in name resolution” Issue</b></a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://www.tecmint.com">TecMint</a></td>  
   </tr>  
 
   <tr>  
