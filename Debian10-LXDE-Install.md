@@ -286,29 +286,132 @@ Do not remove the ipV6 settings - firewalld will not work properly if they are r
 
 </p>
 
-<b><u>Add the nameserver addresses into <i>/etc/resolvconf/resolv.conf.d/base</i></u></b>.
+<hr />
+
+<b><u>Setup IP Resolver</u></b>
 <ul>
  <p>
+  <b><u>Install the <i>resolvconf</i> package</u></b>  
+  <ul>
+   <p>
 
-    nameserver 192.168.0.1
-    nameserver 8.8.4.4
-    search internet.lan
+    apt-get -y install resolvconf  
 
+  </p> 
+  </ul>
  </p>
-</ul>
 
-<b><u>Enable the <i>resolved</i> DNS Resolver daemon</u></b>.
-<ul>
  <p>
+  <b><u>Enable and start <i>resolvconf</i></u></b>  
+  <ul>
+   <p>
 
-    systemctl enable systemd-resolved.service  
+    systemctl enable resolvconf.service
+    systemctl start resolvconf.service
+
+  </p> 
+  </ul>
+ </p>
+
+<!--
+ <p>
+  <b><u>Create <i>/etc/resolv.conf</i></u></b>
+  <ul>
+   <p>
+   After a restart, the contents of <i>/etc/resolv.conf</i> will be copied
+   to <i>/etc/resolvconf/resolv.conf.d/original</i> before changing
+   <i>/etc/resolv.conf</i> to a link to the <i>run/resolv.conf</i> file.
+
+    rm /etc/resolv.conf
+    ln -s /etc/resolvconf/run/resolv.conf /etc/resolv.conf
+
+   </p>
+  </ul>
+ </p>
+-->
+
+ <u><b>Setup the <i>resolvconf</i> database</u></b>
+ <ul>
+ <p>
+  <b><u>Create a <i>head</i> file</u></b>
+  <ul>
+   <p>
+   Contents of the <i>resolv.conf.d/head</i> file are the first lines added 
+   to the resolver automatically. It normally starts with a comment.
+   Additional lines may be added following the comments.
+   
+    echo "# ewsdocker" >> /etc/resolvconf/resolv.conf.d/head
+
+   </p>
+  </ul>
+ </p>
+
+ <p>
+  <b><u>Create a <i>base</i> file</u></b>
+  <ul>
+   <p>
+   Contents of the <i>resolv.conf.d/base</i> file are always added to the resolver automatically,
+   and immediately following the contents of the <i>resolv.conf.d/head</i> file.
+
+    echo "nameserver 8.8.8.8" > /etc/resolvconf/resolv.conf.d/base
+    echo "search internet.lan" >> /etc/resolvconf/resolv.conf.d/base
+
+   These lines will appear after the contents of the <i>head</i> file in the
+   dynamically created <i>resolv.conf</i> file.
+   </p>
+  </ul>
+ </p>
+
+ <p>
+  <b><u>Create a <i>tail</i> file</u></b>
+  <ul>
+   Contents of the <i>resolv.conf.d/tail</i> file are added to the resolver automatically,
+   and immediately following the contents of the <i>resolv.conf.d/base</i> file.
+
+    echo "nameserver 8.8.8.8" > /etc/resolvconf/resolv.conf.d/tail
+
+   These lines will appear after the contents of the <i>base</i> file in the
+   dynamically created <i>resolv.conf</i> file.
+  </ul>
+ </p>
+
+ <p>
+  <b><u>Enable Resolver to auto start on boot start-up</u></b>
+  <ul>
+   <p>
+
+    systemctl enable systemd-resolved.service
+
+   </p>
+  </ul>
+ </p>
+
+ <p>
+  <b><u>Update the <i>resolv.conf</i> file from the database settings</u></b>
+  <ul>
+   <p>
+
+    resolvconf --enable-updates
+    resolvconf -u
+
+   Check the contents of the newly created <i>/etc/resolv.conf</i> (should be
+   pointing to <i>/run/resolv.conf</i>). Then check the output of
+
+    cat /run/resolv.conf
+
+   </p>
+  </ul>
+ </p>
+
+ </ul>
+
+ <p>
+ <b>Reboot</b> to install the changes.  
+ </p>
 
 </p>
 </ul>
-
-<b>Reboot</b> to install the changes.  
-<p />
-
+ 
 <hr />
 
 <b><u>Install additional storage drives</u></b>.
@@ -656,147 +759,193 @@ Reboot.
 
 <table>  
   <caption><b><u>Resources</u></b></caption>  
-  <tr>  
-    <th colspan=3>  
-      <br><u>Debian 10 nftables</u><br>  
-    </th>  
-  </tr>  
+ <tr>  
+  <th colspan=3>  
+   &nbsp;
+   <p>
+   <u>Debian 10 Installation</u>
+   </p>
+   &nbsp;
+  </th>  
+ </tr>  
 
   <tr>  
-    <td><a href="https://ehlers.berlin/blog/nftables-and-docker/"><b>debian, docker and nftables</b></a></td>  
+    <td><a href="https://www.howtoforge.com/tutorial/debian-minimal-server/">How to install a Debian 10 (Buster) Minimal Server</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://ehlers.berlin/">Ehlers.Berlin</a></td>  
+    <td><a href="https://www.howtoforge.com">Howto Forge</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="https://wiki.nftables.org/wiki-nftables/index.php/Building_and_installing_nftables_from_sources"><b>Building and installing nftables from sources</b></a></td>  
+    <td><a href="https://www.tecmint.com/install-debian-10-minimal-server/">How to Install a Debian 10 (Buster) Minimal Server</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://wiki.nftables.org">nftables Wiki</a></td>  
+    <td><a href="https://www.tecmint.com">TechMint</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="https://gist.github.com/goll/bdd6b43c2023f82d15729e9b0067de60"><b>Docker nftables configuration for Debian 10</b></a></td>  
+  <th colspan=3>
+   <hr />
+   <p>
+    <u>Debian 10 Network Installation and Setup</u>
+   </p>
+   &nbsp;
+  </th>  
+ </tr>  
+
+ <tr>  
+ <td><a href="https://packages.debian.org/buster/resolvconf">
+        Debian -- Details of package <i>resolvconf</i> in <i>buster</i></a></td>  
+ <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+ <td><a href="https://packages.debian.org">Debian -- Packages</a></td>  
+ </tr>  
+
+ <tr>  
+ <td><a href="https://www.ricmedia.com/set-permanent-dns-nameservers-ubuntu-debian-resolv-conf/">
+        Set permanent DNS nameservers on Ubuntu/Debian with resolv.conf</a></td>  
+ <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+ <td><a href="https://www.ricmedia.com">Ricmedia Tech Tutorials</a></td>  
+ </tr>  
+
+ <tr>  
+ <td><a href="https://vitux.com/network-configuration-in-debian/">
+     Network Configuration in Debian 10</a></td>  
+ <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+ <td><a href="https://vitux.com">Vitux</a></td>  
+ </tr>  
+
+  <tr>  
+    <td><a href="https://www.tecmint.com/set-permanent-dns-nameservers-in-ubuntu-debian/">
+    How To Set Permanent DNS Nameservers in Ubuntu and Debian</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://gist.github.com">GitHub Gist</a></td>  
-  </tr>  
-
-  <tr>  
-    <td><a href="https://www.gaelanlloyd.com/blog/migrating-debian-buster-from-iptables-to-nftables/"><b>Migrating Debian Buster from iptables to nftables</b></a></td>  
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://www.gaelanlloyd.com">Gaelan Lloyd Blog</a></td>  
-  </tr>  
-
-  <tr>  
-    <td><a href="http://forums.debian.net/viewtopic.php?f=16&t=143876&sid=e79581afc3f5a1f85e65b58cbe72de09"><b>Howto: Set up a basic nftables firewall (Buster)</b></a></td>  
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="http://forums.debian.net">Debian User Forums</a></td>  
-  </tr>  
-
-  <tr>  
-    <td><a href="https://home.regit.org/netfilter-en/nftables-quick-howto/"><b>Nftables quick howto</b></a></td>  
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://home.regit.org">To Linux and beyond</a></td>  
-  </tr>  
-
-  <tr>  
-    <td><a href="https://github.com/devkid/nftables-systemd"><b>nftables-systemd</b></a></td>  
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://github.com">GitHub</a></td>  
-  </tr>  
-
-  <tr>  
-    <td><a href="https://linoxide.com/firewall/configure-nftables-serve-internet/"><b>How to Configure nftables Successor of iptables</b></a></td>  
-    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://linoxide.com">LinOxide</a></td>  
-  </tr>  
-
-  <tr>  
-    <th colspan=3>  
-      <br><u>Fixes and Maintenance</u><br>  
-    </th>  
+    <td><a href="https://www.tecmint.com">TecMint</a></td>  
   </tr>  
 
   <tr>  
     <td><a href="https://www.tecmint.com/resolve-temporary-failure-in-name-resolution/">
-    <b>How to Resolve “Temporary failure in name resolution” Issue</b></a></td>  
+    How to Resolve “Temporary failure in name resolution” Issue</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
     <td><a href="https://www.tecmint.com">TecMint</a></td>  
   </tr>  
 
   <tr>  
     <th colspan=3>  
-      <br><u>Debian 10 Installation</u><br>  
-    </th>  
+   <hr />
+   <p>
+      <u>Debian 10 nftables</u>
+   </p>
+   &nbsp;
+  </th>  
   </tr>  
 
   <tr>  
-    <td><a href="https://www.howtoforge.com/tutorial/debian-minimal-server/"><b>How to install a Debian 9 (Stretch) Minimal Server</b></a></td>  
+    <td><a href="https://ehlers.berlin/blog/nftables-and-docker/">debian, docker and nftables</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://www.howtoforge.com">Howto Forge</a></td>  
+    <td><a href="https://ehlers.berlin/">Ehlers.Berlin</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="https://www.tecmint.com/installation-of-debian-9-minimal-server/"><b>Installation of Debian 9 (Stretch) Minimal Server</b></a></td>  
+    <td><a href="https://wiki.nftables.org/wiki-nftables/index.php/Building_and_installing_nftables_from_sources">Building and installing nftables from sources</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://www.tecmint.com">TechMint</a></td>  
+    <td><a href="https://wiki.nftables.org">nftables Wiki</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="http://www.itzgeek.com/how-tos/linux/debian/how-to-install-debian-9-stretch-step-by-step-tutorial-with-screenshots.html"><b>How to install Debian 9 Stretch – Step by Step Tutorial with Screen Shots</b></a></td>  
+    <td><a href="https://gist.github.com/goll/bdd6b43c2023f82d15729e9b0067de60">Docker nftables configuration for Debian 10</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="http://www.itzgeek.com">Itz Geek</a></td>  
+    <td><a href="https://gist.github.com">GitHub Gist</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="https://fixmynix.com/step-by-step-debian-minimal-install-guide/"><b>Debian minimal install guide step-by-step by Arnad Satapathi</b></a></td>  
+    <td><a href="https://www.gaelanlloyd.com/blog/migrating-debian-buster-from-iptables-to-nftables/">Migrating Debian Buster from iptables to nftables</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
-    <td><a href="https://fixmynix.com">FixMyNix</a></td>  
+    <td><a href="https://www.gaelanlloyd.com">Gaelan Lloyd Blog</a></td>  
   </tr>  
 
   <tr>  
-    <th colspan="3"><br><u>Debian 9 Desktop Installation</u></td>  
+    <td><a href="http://forums.debian.net/viewtopic.php?f=16&t=143876&sid=e79581afc3f5a1f85e65b58cbe72de09">Howto: Set up a basic nftables firewall (Buster)</a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="http://forums.debian.net">Debian User Forums</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="https://wiki.lxde.org/en/Main_Page"><b>Welcome to the LXDE Wiki</b></a></td>  
+    <td><a href="https://home.regit.org/netfilter-en/nftables-quick-howto/">Nftables quick howto</a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://home.regit.org">To Linux and beyond</a></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://github.com/devkid/nftables-systemd">nftables-systemd</a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://github.com">GitHub</a></td>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://linoxide.com/firewall/configure-nftables-serve-internet/">How to Configure nftables Successor of iptables</a></td>  
+    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+    <td><a href="https://linoxide.com">LinOxide</a></td>  
+  </tr>  
+
+  <tr>  
+   <th colspan=3>  
+   <hr />
+   <p>
+      <u>Debian 9 Desktop Installation</u>
+   </p>
+   &nbsp;
+  </th>  
+  </tr>  
+
+  <tr>  
+    <td><a href="https://wiki.lxde.org/en/Main_Page">Welcome to the LXDE Wiki</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
     <td><a href="https://wiki.lxde.org">LXDE Wiki</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="https://wiki.debian.org/Xfce"><b>How to install Xfce</b></a></td>  
+    <td><a href="https://wiki.debian.org/Xfce">How to install Xfce</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
     <td><a href="https://wiki.debian.org/">Debian Wiki</a></td>  
   </tr>  
 
   <tr>  
-    <td colspan="3"><br><center><b><u>Debian 9 Network Setup</u></b></center></td>  
+    <th colspan=3>  
+   <hr />
+   <p>
+      <u>Debian 9 Network Setup</u>
+   </p>
+   &nbsp;
+  </th>
   </tr>  
 
   <tr>  
-    <td><a href="https://wiki.debian.org/NetworkConfiguration"><b>NetworkConfiguration</b></a></td>  
+    <td><a href="https://wiki.debian.org/NetworkConfiguration">NetworkConfiguration</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
     <td><a href="https://wiki.debian.org">Debian Wiki</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="https://wiki.debian.org/NetworkManager"><b>NetworkManager</b></a></td>  
+    <td><a href="https://wiki.debian.org/NetworkManager">NetworkManager</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
     <td><a href="https://wiki.debian.org">Debian Wiki</a></td>  
   </tr>  
 
   <tr>  
-    <td><a href="http://www.firewalld.org/documentation/howto/open-a-port-or-service.html"><b>FirewallD – Open a Port or Service</b></a></td>  
+    <td><a href="http://www.firewalld.org/documentation/howto/open-a-port-or-service.html">FirewallD – Open a Port or Service</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
     <td><a href="http://www.firewalld.org">FirewallD</a></td>  
   </tr>  
 
   <tr>  
-    <th colspan="3"><br><u>Debian 9 Internet</u></td>  
+    <th colspan=3>  
+   <hr />
+   <p>
+      <u>Debian 9 Internet</u>
+   </p>
+   &nbsp;
+  </th>  
   </tr>  
 
   <tr>  
-    <td><a href="https://linuxconfig.org/google-chrome-web-browser-installation-on-debian-9-stretch-linux"><b>Google Chrome Web Browser Installation</b></a></td>  
+    <td><a href="https://linuxconfig.org/google-chrome-web-browser-installation-on-debian-9-stretch-linux">Google Chrome Web Browser Installation</a></td>  
     <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
     <td><a href="https://linuxconfig.org">LinuxConfig.ORG</a></td>  
   </tr>  
