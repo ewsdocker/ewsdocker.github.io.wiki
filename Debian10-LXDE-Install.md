@@ -1,11 +1,10 @@
 <h2><b><u>Debian 10 + LXDE Desktop</u></b></h2>  
 
 <ul>
- December 3, 2020 - Revised to <i>Debian 10.6-0</i>.
+ December 7, 2020 - Revised to <i>Debian 10.6-0</i>.
 </ul>
 
 <hr />
-<br />
 
 <b><u>Contents</u></b>
 <ul>
@@ -14,8 +13,6 @@
   <dd>
    A description of the involved hardware.
   </dd>
-
-  <br />
 
   <dt><a href="#InstallDeb">Install Debian 10 DVD</a></dt>
   <dd>
@@ -32,8 +29,6 @@
     
    </ul>
   </dd>
-
-  <br />
 
   <dt><a href="#net-resolv">Networking and Resolver</a></dt>
   <dd>
@@ -63,8 +58,6 @@
    </ul>
   </dd>
 
-  <br />
-
   <dt><a href="#storage">Add Storage Drives</a></dt>
   <dd>
    (Optional). Create/Install Storage Drives.
@@ -75,8 +68,6 @@
 
    </ul>
   </dd>
-
-  <br />
 
   <dt><a href="#firewall">Firewalls</a></dt>
   <dd>
@@ -93,9 +84,6 @@
    </ul>
   </dd>
 
-
-   <br />
-
   <dt><a href="#docker-ce">Docker-CE</a></dt>
   <dd>
    Install and setup <i>docker</i>.
@@ -106,9 +94,6 @@
 
    </ul>
   </dd>
-
-
-   <br />
 
   <dt><a href="#GUI">GUI Desktop</a></dt>
   <dd>
@@ -123,8 +108,6 @@
    </ul>
   </dd>
 
-   <br />
-
   <dt><a href="#guiend">Complete the Installation of GUI Desktop</a></dt>
   <dd>
    Complete the setup.
@@ -136,8 +119,6 @@
 
    </ul>
   </dd>
-
-  <br />
 
   <dt><a href="#conmod">Console Display Mode</a></dt>
   <dd>
@@ -151,8 +132,6 @@
    </ul>
   </dd>
 
-  <br />
-
   <dt><a href="#resources">Resources</a></dt>
   <dd>
    Internet-based Reading Resources
@@ -163,7 +142,7 @@
    <li><a href="#deb10net">Debian 10 Network Installation and Setup</a></li>
    <li><a href="#deb10nft">Debian 10 nftables</a></li>
    <li><a href="#deb10sec">Debian 10 Security</a></li>
-   <br \>
+   <br />
    <li><a href="#deb9inst">Debian 9 Desktop Installation</a></li>
    <li><a href="#deb9net">Debian 9 Network Setup</a></li>
    <li><a href="#deb9intnet">Debian 9 Internet</a></li>
@@ -173,7 +152,6 @@
 </ul>
 
 <hr />
-<br />
 
 <p>
  Refer to the <a href="#resources">resources</a> listed at the end 
@@ -210,12 +188,10 @@
    <ul>
    Network name: <b>internet.lan</b><br \>
    Network address: <b>192.168.0.0</b><br \>
-   Network mask: <b>255.255.252.0</b><br \>
+   Network mask: <b>255.255.255.0</b><br \>
    Network gateway: <b>192.168.0.1</b><br \>
    </ul>
   </dd>
-
- <br \>
 
  <dt><u>enp0s8</u> - Virtual Lan Adapter (Virtual / VirtualBox Hosts only)</dt>
   <dd>
@@ -226,15 +202,13 @@
    <br />
    Host name: <b>deb-10-6-vir</b><br \>
    Host fqn: <b>deb-10-6-vir.virtual.lan</b><br />
-   Host address: <b>172.20.2.254</b><br \>
+   Host address: <b>10.0.0.254</b><br \>
    <ul>
    Network name: <b>virtual.lan</b><br \>
-   Network address: <b>172.20.2.0</b><br \>
-   Network mask: <b>255.255.252.0</b><br \>
+   Network address: <b>10.0.0.0</b><br \>
+   Network mask: <b>255.255.255.0</b><br \>
    </ul>
   </dd>
-
- <br \>
 
  <dt><u>enp0s9</u> - Local Lan Adapter (Optional)</dt>
   <dd>
@@ -244,11 +218,11 @@
    <br />
    Host name: <b>deb-10-6-lcl</b><br \>
    Host fqn: <b>deb-10-6-lcl.local.lan</b><br />
-   Host address: <b>10.0.2.254</b><br \>
+   Host address: <b>192.168.1.254</b><br \>
    <ul>
    Network name: <b>local.lan</b><br \>
-   Network address: <b>10.0.2.0</b><br \>
-   Network mask: <b>255.255.252.0</b><br \>
+   Network address: <b>192.168.1.0</b><br \>
+   Network mask: <b>255.255.255.0</b><br \>
    </ul>
   </dd>
 
@@ -258,20 +232,20 @@
 <hr />  
 
 <p>
- <a name="#InstallDeb"></a><b><u>Install Debian 10.6.0 DVD</u></b>
+ <a name="InstallDeb"></a><b><u>Install Debian 10.6.0 DVD</u></b>
 </p>
 
 <ul>
 
  <p>
-  <a name="#download"></a><b><u>Download Debian 10.6.0 ISO</u></b>  
+  <a name="download"></a><b><u>Download Debian 10.6.0 ISO</u></b>  
  </p>
 
  <ul> 
  <p>
   Go to the Debian release repository at  
 
-    http://www.debian.org/releases/stable/debian-installer/  
+    xhttp://www.debian.org/releases/stable/debian-installer/  
 
   and select an appropriate image for the download.  For the processor indicated 
   above, the <i>amd64-DVD-1</i> iso image is recommended.  
@@ -279,13 +253,9 @@
  </p>
  
  <p>
-  <b>For example</b>:  
-
-    https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-10.6.0-amd64-DVD-1.iso  
-
-  <i>ONLY</i> the first iso image in the 3-image DVD group is required if the Internet is available
-  during installation.  
-
+  <b>For example</b>: https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-10.6.0-amd64-DVD-1.iso  
+  <i>ONLY</i> the first iso image in the 3-image DVD group is required if the 
+  Internet is available during installation.  
  </p>
  </ul>
   
@@ -341,11 +311,9 @@
    password created in the above installation.  
   </p>
 
- </ul>
 
  <hr />
 
- <br />
  <a name="setup-util"></a><b><u>APT Setup and Additional Utilities</u></b>  
 
  <ul>
@@ -428,7 +396,6 @@
 
  <hr />
 
- <br />
  <a name="GPM"></a><b><u>About GPM Mouse</u></b>.
  <ul>
  <p>
@@ -455,7 +422,6 @@
 </ul>
 
  <hr />
- <br />
  
 <a name="net-resolv"></a><b><u>Networking and Resolver</u></b>
 <ul>
@@ -481,7 +447,7 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the <b>enp0s3</b> in
     iface enp0s3 inet static  
          address 192.168.0.254  
          network 192.168.0.0  
-         netmask 255.255.252.0  
+         netmask 255.255.255.0  
          gateway 192.168.0.1  
               dns-nameserver 192.168.0.1  
               dns-nameserver 8.8.4.4  
@@ -489,15 +455,15 @@ Edit the file <b><i>/etc/network/interfaces</i></b>, modify the <b>enp0s3</b> in
     
     auto enp0s8  
     iface enp0s8 inet static  
-         address 172.20.2.254  
-         network 172.20.2.0  
-         netmask 255.255.252.0  
+         address 10.0.0.254  
+         network 10.0.0.0  
+         netmask 255.255.255.0  
     
     auto enp0s9  
     iface enp0s9 inet static  
-         address 10.0.2.254  
-         network 10.0.2.0  
-         netmask 255.255.252.0  
+         address 192.168.1.254  
+         network 192.168.1.0  
+         netmask 255.255.255.0  
     
 <a name="hostdns"></a><b><u>Update the <i>hosts</i> file</u></b>
 
