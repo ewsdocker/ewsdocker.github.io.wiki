@@ -954,6 +954,85 @@ Cleanup.
  </ul>
  
 <hr />
+
+<a name="intel-one"></a><b><u>Intel oneAPIBase Toolkit (Optional)</u></b><br />  
+<br />  
+
+ <ul>
+
+ <a name="i1key"></a><b><u>Remove any installed oneAPIBase Toolkit Artifacs</u></b>  
+  <ul>
+
+    apt autoremove intel-hpckit intel-basekit  
+
+   </ul>
+
+ <a name="i1key"></a><b><u>Install the Intel repository public key</u></b>  
+  <ul>
+
+    wget https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB  
+    apt-key add GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+    rm GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+
+   </ul>
+
+ <a name="i1repo"></a><b><u>Add the Intel repository</u></b>  
+  <ul>
+
+    add-apt-repository "deb https://apt.repos.intel.com/oneapi all main"  
+    apt-get update
+
+  </ul>
+
+ <a name="i1repo"></a><b><u>Install the Base Toolkit</u></b>  
+  <ul>
+
+    apt install -y intel-basekit
+
+  </ul>
+
+  <hr />
+ <a name="i1pkg"></a><b><u>List Repository Contents</u></b><br />
+ <br />  
+  <ul>
+
+ <a name="i1all"></a><b><u>List All Packages</u></b>  
+  <ul>
+
+    apt-cache pkgnames intel  
+
+  or  
+
+    apt-cache pkgnames intel | grep kit$  
+
+
+  </ul>
+
+ <a name="i1pkg"></a><b><u>List Toolkit Packages</u></b>  
+  <ul>
+
+    apt-cache pkgnames intel | grep kit | grep -v runtime
+
+  </ul>
+
+ <a name="i1alone"></a><b><u>List Standalone Components</u></b>  
+  <ul>
+
+    apt-cache pkgnames intel | grep intel-oneapi | grep -v intel-oneapi-runtime
+
+  </ul>
+
+ <a name="i1alonerun"></a><b><u>List Runtime Library Packages</u></b>  
+  <ul>
+
+    apt-cache pkgnames intel | grep intel-oneapi-runtime
+
+  </ul>
+
+  </ul>
+ </ul>
+ 
+<hr />
 <hr />
 
 <a name="resources"></a>
@@ -987,6 +1066,19 @@ Cleanup.
    Using GUI's with Docker</a></td>  
    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
    <td><a href="https://wiki.ros.org/docker/Tutorials">Docker Tutorials</a></td>  
+  </tr>  
+
+  <tr>  
+   <td colspan=3>  
+   &nbsp;
+   </td>  
+  </tr>  
+
+  <tr>  
+   <td><a href="https://software.intel.com/content/www/us/en/develop/tools/oneapi/base-toolkit.html">
+   Intel® oneAPI Base Toolkit - Cross Architecture</a></td>  
+   <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+   <td><a href="https://software.intel.com">Intel Software</a></td>  
   </tr>  
 
   <tr>  
@@ -1032,6 +1124,14 @@ Cleanup.
    How to Resolve "Temporary failure in name resolution" Issue</a></td>  
    <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
    <td><a href="https://www.tecmint.com">TecMint</a></td>  
+  </tr>  
+
+  <tr>  
+   <td><a href="https://www.linode.com/docs/guides/control-network-traffic-with-iptables/">Controlling Network Traffic with iptables - A Tutorial
+</a></td>  
+   <td align=right>&nbsp;at&nbsp;&nbsp;</td>  
+   <td><a href="https://www.linode.com/">The Developer
+Cloud Simplified</a></td>  
   </tr>  
 
   <tr>  
